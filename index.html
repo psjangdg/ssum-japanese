@@ -8,9 +8,6 @@
   <meta property="og:title" content="썸타는 일본어 — 일본 여행 실전 말걸기·플러팅 회화 카드" />
   <meta property="og:description" content="이자카야 옆자리 첫 마디부터 호감 가는 칭찬, LINE 교환, 비호감 금기 TOP 7까지 바로 눌러 쓰는 모바일 회화 수첩." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://psjangdg.github.io/ssum-japanese/" />
-  <meta property="og:site_name" content="썸타는 일본어" />
-  <link rel="canonical" href="https://psjangdg.github.io/ssum-japanese/" />
   <style>
     /*
      * Look candidates considered:
@@ -520,6 +517,159 @@
       color: var(--text-sub); font: inherit; cursor: pointer;
     }
     .hidden { display: none !important; }
+
+    /* Top community notice banner */
+    .notice-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid var(--border-strong);
+      color: #FFE2C2;
+      font-size: 13px;
+      line-height: 1.55;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .notice-banner span { flex: 1 1 220px; }
+    .notice-req-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--amber);
+      background: var(--amber);
+      color: #111217;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Empty state */
+    .empty-state { text-align: center; padding: 24px 18px; }
+    .empty-state .empty-lead { font-size: 15px; color: var(--text); margin: 0 0 6px; font-weight: 600; }
+    .empty-state .empty-msg { font-size: 15px; color: var(--amber); margin: 0 0 14px; font-weight: 600; }
+    .req-cta {
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--amber);
+      background: var(--amber);
+      color: #111217;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Request form */
+    .req-label {
+      display: block;
+      margin: 14px 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .req-textarea, .req-input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      outline: none;
+    }
+    .req-textarea { resize: vertical; min-height: 120px; }
+    .req-textarea:focus, .req-input:focus { border-color: var(--amber); }
+    .req-input { min-height: 46px; }
+    .req-note { font-size: 12px; color: var(--text-muted); margin: 8px 0 0; line-height: 1.55; }
+    .req-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .req-submit {
+      flex: 1 1 160px;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--amber);
+      background: var(--amber);
+      color: #111217;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .req-submit:active { transform: scale(0.98); }
+    .req-direct {
+      flex: 1 1 160px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: #FFD09E;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .hidden-iframe { display: none; width: 0; height: 0; border: 0; }
+
+    /* Q&A board */
+    .qa-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .qa-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .qa-item.qa-placeholder { border-style: dashed; }
+    .qa-q { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .qa-a { font-size: 13px; color: var(--text-sub); line-height: 1.6; }
+    .qa-a .link-btn {
+      background: none; border: none; padding: 0; color: var(--amber);
+      font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline;
+    }
+
+    /* Guide links */
+    .guide-links { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+    @media (min-width: 700px) { .guide-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .guide-link-card {
+      display: block;
+      text-decoration: none;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .guide-link-card strong { display: block; color: var(--amber); font-size: 15px; margin-bottom: 4px; }
+    .guide-link-card span { color: var(--text-sub); font-size: 13px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--mint);
+      color: #111217;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1500;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -539,6 +689,10 @@
         <button id="favFilterBtn" class="fav-toggle-btn" type="button">★ 저장함 (<span id="favCount">0</span>)</button>
       </div>
       <p>일본 이자카야·바·여행지에서 현지인과 자연스럽게 말 트고 썸 타는 실전 회화 & 매너 수첩</p>
+      <div class="notice-banner">
+        <span>이 사이트는 여러분이 함께 만들어갑니다. 이런 상황에 어떤 멘트를 사용하면 좋을지 요청하면 최대한 빨리 추가하겠습니다.</span>
+        <button class="notice-req-btn" type="button" onclick="switchTab('request')">💬 요청하기</button>
+      </div>
     </header>
 
     <div class="search-wrap">
@@ -551,6 +705,7 @@
       <button class="tab-btn" data-tab="flirt" type="button">✨ 호감·LINE 교환</button>
       <button class="tab-btn" data-tab="manners" type="button">🚫 비호감·문화 매너</button>
       <button class="tab-btn" data-tab="guide" type="button">📖 이자카야·FAQ</button>
+      <button class="tab-btn" data-tab="request" type="button">💬 요청·건의</button>
       <button class="tab-btn" data-tab="policy" type="button">ℹ️ 안내·정책</button>
     </nav>
 
@@ -559,9 +714,14 @@
       <div id="talkPills" class="sub-pills">
         <button class="pill-btn active" data-cat="all" type="button">전체</button>
         <button class="pill-btn" data-cat="izakaya" type="button">🍶 이자카야·바</button>
+        <button class="pill-btn" data-cat="cafe" type="button">☕ 카페·디저트</button>
+        <button class="pill-btn" data-cat="club" type="button">🎶 클럽·라운지</button>
+        <button class="pill-btn" data-cat="stay" type="button">🛏️ 게스트하우스·호스텔</button>
+        <button class="pill-btn" data-cat="street" type="button">🛍️ 편의점·쇼핑·길</button>
+        <button class="pill-btn" data-cat="region" type="button">🗾 도쿄·오사카·후쿠오카·오키나와</button>
         <button class="pill-btn" data-cat="wait" type="button">🚬 웨이팅·흡연실</button>
         <button class="pill-btn" data-cat="order" type="button">🍺 주문·계산</button>
-        <button class="pill-btn" data-cat="street" type="button">📸 길·사진</button>
+        <button class="pill-btn" data-cat="manner" type="button">🙇 거절·매너 대처</button>
         <button class="pill-btn" data-cat="okinawa" type="button">🌺 오키나와</button>
       </div>
       <div id="talkGrid" class="cards-grid"></div>
@@ -574,6 +734,7 @@
         <button class="pill-btn" data-cat="compliment" type="button">👏 구체적 칭찬</button>
         <button class="pill-btn" data-cat="flirt" type="button">💫 호감·플러팅</button>
         <button class="pill-btn" data-cat="line" type="button">💬 LINE·인스타</button>
+        <button class="pill-btn" data-cat="date" type="button">🌙 첫 데이트·애프터</button>
         <button class="pill-btn" data-cat="korea" type="button">🇰🇷 한국 화제</button>
       </div>
       <div id="flirtGrid" class="cards-grid"></div>
@@ -641,6 +802,60 @@
           <p><strong>Q. 초면부터 반말(타메구치)로 말 걸면 친근해 보이나요?</strong><br/>아닙니다. 일본에서는 초면에 반말을 쓰면 경솔하거나 무례한 사람으로 봅니다. 반드시 정중체(〜です/〜ます)로 시작하고, 상대가 먼저 편하게 말하자고 할 때 전환하세요.</p>
           <p><strong>Q. 계산할 때 한국처럼 무조건 다 내야 호감이 가나요?</strong><br/>조사상 일본 여성의 67.8%는 첫 만남부터 반반 부담을 편하게 여깁니다. 1차를 내셨더라도 상대가 반을 내겠다고 하면 한 번만 거절하고, 「じゃあ次はおごらせてください」(그럼 다음엔 제가 살게요)로 다음 만남의 명분으로 삼는 것이 가장 세련된 방법입니다.</p>
         </div>
+
+        <div class="info-card">
+          <h2>📚 더 깊이 읽는 심층 가이드</h2>
+          <p>상황별 멘트와 매너를 주제별로 길게 정리한 독립 가이드 페이지입니다. 여행 전에 읽어 두면 더 자신 있게 쓸 수 있습니다.</p>
+          <div class="guide-links">
+            <a class="guide-link-card" href="https://psjangdg.github.io/ssum-japanese/guide-izakaya.html"><strong>🍶 이자카야 완전 가이드</strong><span>오토시·주문·라스트 오더·계산·마시는 매너와 젓가락 예절까지</span></a>
+            <a class="guide-link-card" href="https://psjangdg.github.io/ssum-japanese/guide-line.html"><strong>💬 LINE·인스타 교환과 연락 매너</strong><span>연락처 타이밍·첫 메시지·읽씹 대응·다음 약속 잡기</span></a>
+            <a class="guide-link-card" href="https://psjangdg.github.io/ssum-japanese/guide-manners.html"><strong>🙇 비호감 행동과 문화 매너</strong><span>일본 여성이 싫어하는 행동 TOP 7·한일 문화 차이·호감 체크리스트</span></a>
+            <a class="guide-link-card" href="https://psjangdg.github.io/ssum-japanese/guide-regions.html"><strong>🗾 지역별 밤문화 가이드</strong><span>도쿄·오사카·후쿠오카·오키나와 지역별 분위기와 주의점</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: 요청·건의 & 요청 답변함 (Q&A) -->
+    <section id="tab-request" class="tab-panel hidden">
+      <div class="section-stack">
+        <div class="info-card">
+          <h2>💬 요청·건의</h2>
+          <p><strong>요청사항이나 건의를 접수해 주시면 무조건 3시간 이내에 답변·추가해 드립니다.</strong></p>
+          <p>답변 알림을 받을 이메일(선택)을 남겨 주시면 추가 즉시 메일로 알려드립니다. 이메일을 입력하지 않으셔도 아래 <strong>요청 답변함(Q&amp;A)</strong>에서 확인하실 수 있습니다.</p>
+          <form id="requestForm" action="https://docs.google.com/forms/d/e/1FAIpQLSeuu8iBwCNWvSi7mjoGU_08U0XjAqptDdVfTVViCsh9-grSTg/formResponse" method="POST" target="hidden_iframe">
+            <label class="req-label" for="reqContent">요청·건의 내용 (필수)</label>
+            <textarea id="reqContent" name="entry.374489134" class="req-textarea" required rows="5" placeholder="예) 도쿄 라멘집에서 옆자리 분과 말 트는 멘트 추가해 주세요 / 이런 상황에 쓸 표현이 궁금해요 등"></textarea>
+            <label class="req-label" for="reqEmail">답변 알림 받을 이메일 (선택)</label>
+            <input id="reqEmail" name="entry.1137877722" class="req-input" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" />
+            <p class="req-note">이메일을 남기시면 추가 즉시 메일로 알려드리고, 입력하지 않으시면 아래 요청 답변함(Q&amp;A)에 업데이트해 드립니다.</p>
+            <div class="req-actions">
+              <button class="req-submit" type="submit">요청 보내기</button>
+              <a class="req-direct" href="https://docs.google.com/forms/d/e/1FAIpQLSeuu8iBwCNWvSi7mjoGU_08U0XjAqptDdVfTVViCsh9-grSTg/viewform" target="_blank" rel="noopener">설문지 직접 열기 ↗</a>
+            </div>
+          </form>
+          <iframe name="hidden_iframe" id="hidden_iframe" class="hidden-iframe" title="요청 제출" aria-hidden="true" tabindex="-1"></iframe>
+          <p class="req-note">※ 앱(미니앱)처럼 외부 접속이 제한된 화면에서는 전송이 되지 않을 수 있어요. 그때는 '설문지 직접 열기'를 눌러 보내 주세요.</p>
+        </div>
+
+        <div class="info-card" id="qaBoard">
+          <h2>📮 요청 답변함 (Q&amp;A)</h2>
+          <p>접수된 요청과 추가된 멘트를 이곳에 순서대로 업데이트합니다.</p>
+          <div class="qa-list">
+            <div class="qa-item">
+              <div class="qa-q">Q. 요청은 어떻게 접수되나요?</div>
+              <div class="qa-a">A. 위 양식에 요청 내용을 적어 보내 주시면 접수됩니다. 접수된 요청은 <strong>3시간 이내에 답변·추가</strong>해 드립니다.</div>
+            </div>
+            <div class="qa-item">
+              <div class="qa-q">Q. 추가된 멘트는 어디서 확인하나요?</div>
+              <div class="qa-a">A. 추가된 멘트는 <button class="link-btn" type="button" onclick="switchTab('talk')">🗣️ 첫 마디 카드</button> · <button class="link-btn" type="button" onclick="switchTab('flirt')">✨ 호감·LINE 교환</button> 탭에 바로 반영됩니다. 이메일을 남기시면 추가 즉시 메일로 알려드리고, 이메일 없이 요청하신 경우 이 답변함에 업데이트해 드립니다.</div>
+            </div>
+            <div class="qa-item qa-placeholder">
+              <div class="qa-q">아직 접수된 요청이 없어요.</div>
+              <div class="qa-a">첫 번째 요청의 주인이 되어 주세요. 위 양식으로 상황을 남겨 주시면 3시간 이내에 답변·추가해 드릴게요!</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -656,7 +871,8 @@
           <h2>🔒 개인정보처리방침</h2>
           <p>본 사이트는 별도의 회원가입이나 서버 저장 없이 브라우저 내부 저장소(localStorage)만을 사용하여 사용자가 직접 표시한 즐겨찾기 및 체크리스트 상태를 기기에 보관합니다.</p>
           <p>웹사이트 운영 및 서비스 개선을 위해 향후 Google AdSense 등 제3자 광고 서비스가 쿠키를 사용하여 사용자 관심사 기반 광고를 제공할 수 있으며, 사용자는 브라우저 설정 또는 Google 광고 설정을 통해 언제든 맞춤 광고를 거부할 수 있습니다.</p>
-          <p>문의: 사이트 운영자 이메일</p>
+          <p><strong>요청·건의</strong> 양식을 통해 보내신 내용과 (선택) 이메일은 답변·멘트 추가 안내 목적으로만 사용되며, 접수는 Google Forms를 통해 처리됩니다.</p>
+          <p>문의: 사이트 운영자 이메일 (공개 배포 시 연락처 기재)</p>
         </div>
       </div>
     </section>
@@ -667,9 +883,20 @@
 
     <footer class="footer">
       <span>© 2026 썸타는 일본어 · 일본 여행 실전 말걸기·플러팅 회화</span>
-      <span><button class="link-btn" type="button" onclick="switchTab('policy')">개인정보처리방침</button> · <button class="link-btn" type="button" onclick="switchTab('guide')">이용 가이드</button></span>
+      <span>
+        <button class="link-btn" type="button" onclick="switchTab('request')">요청·건의</button> ·
+        <button class="link-btn" type="button" onclick="switchTab('policy')">개인정보처리방침</button> ·
+        <button class="link-btn" type="button" onclick="switchTab('guide')">이용 가이드</button> ·
+        <a class="link-btn" href="https://psjangdg.github.io/ssum-japanese/guide-izakaya.html" style="color:var(--text-sub);text-decoration:none;">이자카야 가이드</a> ·
+        <a class="link-btn" href="https://psjangdg.github.io/ssum-japanese/guide-line.html" style="color:var(--text-sub);text-decoration:none;">LINE 가이드</a> ·
+        <a class="link-btn" href="https://psjangdg.github.io/ssum-japanese/guide-manners.html" style="color:var(--text-sub);text-decoration:none;">매너 가이드</a> ·
+        <a class="link-btn" href="https://psjangdg.github.io/ssum-japanese/guide-regions.html" style="color:var(--text-sub);text-decoration:none;">지역별 가이드</a> ·
+        <a class="link-btn" href="https://psjangdg.github.io/ssum-japanese/faq.html" style="color:var(--text-sub);text-decoration:none;">FAQ</a>
+      </span>
     </footer>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Fullscreen Yubisashi Modal -->
   <div id="yubisashiModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalJp">
@@ -769,7 +996,295 @@
         hira: "おきなわ はじめて なんですけど、おすすめ どこですか？",
         pron: "오키나와 하지메테 난데스케도, 오스스메 도코데스카?",
         meaning: "오키나와 처음인데, 추천하는 곳 어디예요?",
-        tip: "로컬 숨은 맛집이나 2차 갈 곳을 물어보며 자연스럽게 대화를 이어가세요." }
+        tip: "로컬 숨은 맛집이나 2차 갈 곳을 물어보며 자연스럽게 대화를 이어가세요." },
+      { id: "t15", cat: "izakaya", label: "🍶 이자카야·바", level: "safe", levelText: "정중한 허락",
+        jp: "ちょっとだけお話ししてもいいですか？",
+        hira: "ちょっとだけ おはなししても いいですか？",
+        pron: "춋토다케 오하나시시테모 이이데스카?",
+        meaning: "잠깐만 얘기해도 될까요?",
+        tip: "거절해도 되는 선택지를 주는 가장 확실한 방식. 상대가 '네' 하면 다음 멘트로 자연스럽게 이어가세요." },
+      { id: "t16", cat: "izakaya", label: "🍶 이자카야·바", level: "safe", levelText: "술 얘기 시작",
+        jp: "そのお酒、何ていうんですか？",
+        hira: "その おさけ、なんて いうんですか？",
+        pron: "소노 오사케, 난테 이운데스카?",
+        meaning: "그 술 이름이 뭐예요?",
+        tip: "술 얘기로 자연스럽게 연결. 상대가 마시는 걸 따라 주문하면 대화의 접점이 생깁니다." },
+      { id: "t17", cat: "izakaya", label: "🍶 이자카야·바", level: "safe", levelText: "만능 첫 마디",
+        jp: "ここ、雰囲気いいですね。",
+        hira: "ここ、ふんいき いいですね。",
+        pron: "코코, 훈이키 이이데스네.",
+        meaning: "여기 분위기 좋네요.",
+        tip: "어디서나 통하는 만능 첫 마디. 요리·인테리어처럼 눈앞의 구체적인 것에 붙이면 더 자연스럽습니다." },
+      { id: "t18", cat: "izakaya", label: "🍶 이자카야·바", level: "safe", levelText: "단골 공감",
+        jp: "よく来るんですか？もしかして常連さんですか？",
+        hira: "よく くるんですか？もしかして じょうれんさんですか？",
+        pron: "요쿠 쿠룬데스카? 모시카시테 죠-렌산데스카?",
+        meaning: "자주 오세요? 혹시 단골이세요?",
+        tip: "그 가게를 좋아하는 사람끼리의 공통점. 상대가 추천 메뉴를 알려주기 시작하면 대화가 열립니다." },
+      { id: "t19", cat: "izakaya", label: "🍶 이자카야·바", level: "safe", levelText: "논알코올 매너",
+        jp: "お酒は飲めないんです。ウーロン茶でいいですか？",
+        hira: "おさけは のめないんです。うーろんちゃで いいですか？",
+        pron: "오사케와 노메나인데스. 우-론차데 이이데스카?",
+        meaning: "전 술을 못 마셔서요. 우롱차로 괜찮을까요?",
+        tip: "술을 못 해도 우롱차로 건배하면 분위기는 그대로. 억지로 마시게 하지 않는 것이 일본의 '알하라' 예방 매너입니다." },
+      { id: "t20", cat: "izakaya", label: "🍶 이자카야·바", level: "safe", levelText: "현지 속설 화제",
+        jp: "お通しがおいしいと、いいお店って言いますよね。",
+        hira: "おとおしが おいしいと、いい おみせって いいますよね。",
+        pron: "오토-시가 오이시-토, 이이 오미세테 이이마스요네.",
+        meaning: "오토시가 맛있으면 좋은 가게라고들 하죠?",
+        tip: "현지 속설을 인용한 가벼운 칭찬. 오토시가 나온 직후에 가게·옆자리 모두에게 통하는 화제입니다." },
+      { id: "t21", cat: "cafe", label: "☕ 카페·디저트", level: "safe", levelText: "메뉴 추천",
+        jp: "これ、おすすめですか？",
+        hira: "これ、おすすめですか？",
+        pron: "코레, 오스스메데스카?",
+        meaning: "이거 추천 메뉴예요?",
+        tip: "진열대나 메뉴판의 디저트를 가리키며. 점원에게 물어도, 옆 테이블 손님에게 물어도 자연스럽습니다." },
+      { id: "t22", cat: "cafe", label: "☕ 카페·디저트", level: "safe", levelText: "테이크아웃 확인",
+        jp: "店内で飲めますか？",
+        hira: "てんないで のめますか？",
+        pron: "텐나이데 노메마스카?",
+        meaning: "매장에서 마실 수 있어요?",
+        tip: "테이크아웃 전문점인지 헷갈릴 때. 여행자에게 가장 실용적인 질문 중 하나입니다." },
+      { id: "t23", cat: "cafe", label: "☕ 카페·디저트", level: "safe", levelText: "디저트 첫 마디",
+        jp: "そのケーキ、おいしそうですね。何のケーキですか？",
+        hira: "その けーき、おいしそうですね。なんの けーきですか？",
+        pron: "소노 케-키, 오이시소-데스네. 난노 케-키데스카?",
+        meaning: "그 케이크 맛있어 보이네요. 무슨 케이크예요?",
+        tip: "디저트 가게에서 가장 안전한 첫 마디. '한 입 먹어볼래요?'보다 훨씬 부담이 적습니다." },
+      { id: "t24", cat: "cafe", label: "☕ 카페·디저트", level: "safe", levelText: "포장 주문",
+        jp: "テイクアウトでお願いします。",
+        hira: "ていくあうとで おねがいします。",
+        pron: "테이쿠아우토데 오네가이시마스.",
+        meaning: "포장으로 부탁해요.",
+        tip: "카페·편의점·디저트 가게 어디서나 쓰는 만능 문장. '店内で'(매장에서)와 반대 개념입니다." },
+      { id: "t25", cat: "cafe", label: "☕ 카페·디저트", level: "friendly", levelText: "합석 정중 요청",
+        jp: "ここ、相席でもいいですか？混んでるみたいなので。",
+        hira: "ここ、あいせきでも いいですか？こんでる みたいなので。",
+        pron: "코코, 아이세키데모 이이데스카? 콘데루 미타이나노데.",
+        meaning: "여기 합석해도 될까요? 붐비는 것 같아서요.",
+        tip: "자리 여유가 없을 때만, 한 번만 정중히. 상대가 망설이면 바로 'すみません'하고 물러나세요." },
+      { id: "t26", cat: "cafe", label: "☕ 카페·디저트", level: "friendly", levelText: "카페 추천 묻기",
+        jp: "この店、よく知ってるんですか？おすすめのカフェあったら教えてください。",
+        hira: "この みせ、よく しってるんですか？おすすめの かふぇ あったら おしえて ください。",
+        pron: "코노 미세, 요쿠 싯테룬데스카? 오스스메노 카페 앗타라 오시에테 쿠다사이.",
+        meaning: "이 가게 자주 아세요? 추천 카페 있으면 알려주세요.",
+        tip: "카페에서 친해진 뒤 다음 약속·추천을 자연스럽게 만드는 화제. 취향을 알려주면 대화가 길어집니다." },
+      { id: "t27", cat: "club", label: "🎶 클럽·라운지", level: "safe", levelText: "음악 첫 마디",
+        jp: "この曲、いいですね。",
+        hira: "この きょく、いいですね。",
+        pron: "코노 쿄쿠, 이이데스네.",
+        meaning: "이 곡 좋네요.",
+        tip: "음량이 큰 클럽에선 짧게. '何のジャンルが好きですか？'(무슨 장르 좋아해요?)로 이어가면 대화가 길어집니다." },
+      { id: "t28", cat: "club", label: "🎶 클럽·라운지", level: "safe", levelText: "DJ 화제",
+        jp: "DJ、誰ですか？",
+        hira: "でぃーじぇー、だれですか？",
+        pron: "디제이, 다레데스카?",
+        meaning: "DJ 누구예요?",
+        tip: "클럽·라운지에서 부담 없는 첫 마디. 'この曲が好きです'와 함께 던지면 더 자연스럽습니다." },
+      { id: "t29", cat: "club", label: "🎶 클럽·라운지", level: "safe", levelText: "일행 확인",
+        jp: "今日は友達と来たんですか？",
+        hira: "きょうは ともだちと きたんですか？",
+        pron: "쿄-와 토모다치토 키탄데스카?",
+        meaning: "오늘 친구랑 오셨어요?",
+        tip: "혼자인지 일행이 있는지 확인하는 정중한 질문. 일행이 있으면 그쪽과도 함께 인사하세요." },
+      { id: "t30", cat: "club", label: "🎶 클럽·라운지", level: "friendly", levelText: "춤 제안",
+        jp: "一緒に踊りませんか？",
+        hira: "いっしょに おどりませんか？",
+        pron: "잇쇼니 오도리마셍카?",
+        meaning: "같이 춤춰요?",
+        tip: "상대가 리듬을 타거나 내 쪽을 볼 때만 한 번. 거절하면 '了解です、また後で'로 웃으며 물러나세요." },
+      { id: "t31", cat: "club", label: "🎶 클럽·라운지", level: "friendly", levelText: "장소 이동 제안",
+        jp: "ここ、ちょっとうるさいから、静かなところで話しませんか？",
+        hira: "ここ、ちょっと うるさいから、しずかな ところで はなしませんか？",
+        pron: "코코, 춋토 우루사이카라, 시즈카나 토코로데 하나시마셍카?",
+        meaning: "여기 좀 시끄러우니까, 조용한 데서 얘기할래요?",
+        tip: "목적지를 솔직하게 제안하는 것이 일본식 매너. 상대가 어색해하면 'ここで大丈夫です'로 바로 물러나세요." },
+      { id: "t32", cat: "club", label: "🎶 클럽·라운지", level: "warn", levelText: "쿨하게 물러나기",
+        jp: "了解です！また後で。",
+        hira: "りょうかいです！また あとで。",
+        pron: "료-카이데스! 마타 아토데.",
+        meaning: "알겠어요! 나중에 또 봐요.",
+        tip: "NO 신호를 받으면 웃으며 3초 안에 물러나기. 끈다고 생각나면 다시 말 걸지 않는 것이 매너입니다." },
+      { id: "t33", cat: "stay", label: "🛏️ 게스트하우스·호스텔", level: "safe", levelText: "공용 라운지 첫 마디",
+        jp: "どこから来たんですか？私、韓国から来ました。",
+        hira: "どこから きたんですか？わたし、かんこくから きました。",
+        pron: "도코카라 키탄데스카? 와타시, 칸코쿠카라 키마시타.",
+        meaning: "어디서 오셨어요? 저는 한국에서 왔어요.",
+        tip: "게스트하우스·호스텔 공용 라운지의 국룰 첫 마디. 스스로 국적을 밝히면 상대도 편하게 대답합니다." },
+      { id: "t34", cat: "stay", label: "🛏️ 게스트하우스·호스텔", level: "safe", levelText: "내일 일정 묻기",
+        jp: "明日、どこか行く予定ですか？",
+        hira: "あした、どこか いく よていですか？",
+        pron: "아시타, 도코카 이쿠 요테-데스카?",
+        meaning: "내일 어디 갈 예정이세요?",
+        tip: "같은 숙소 여행자끼리 동선을 공유하면 동행·맛집 정보로 이어지기 쉽습니다." },
+      { id: "t35", cat: "stay", label: "🛏️ 게스트하우스·호스텔", level: "safe", levelText: "관광지 추천",
+        jp: "この辺で、おすすめの観光スポットありますか？",
+        hira: "このへんで、おすすめの かんこうすぽっと ありますか？",
+        pron: "코노헨데, 오스스메노 칸코-스폿토 아리마스카?",
+        meaning: "이 근처에 추천 관광지 있어요?",
+        tip: "현지인·여행자 모두에게 통하는 질문. 상대가 추천한 곳을 가보겠다고 하면 대화가 이어집니다." },
+      { id: "t36", cat: "stay", label: "🛏️ 게스트하우스·호스텔", level: "friendly", levelText: "저녁 같이 가기",
+        jp: "夜、よかったら一緒にごはん行きませんか？",
+        hira: "よる、よかったら いっしょに ごはん いきませんか？",
+        pron: "요루, 요캇타라 잇쇼니 고한 이키마셍카?",
+        meaning: "저녁에 괜찮으면 같이 밥 먹으러 가요?",
+        tip: "공용 주방·라운지에서 여럿이 있을 때 'みんなで'를 붙이면 부담이 줄어듭니다. 1:1 제안은 두 사람일 때만." },
+      { id: "t37", cat: "stay", label: "🛏️ 게스트하우스·호스텔", level: "friendly", levelText: "체크아웃 인사",
+        jp: "お世話になりました。また来ますね！",
+        hira: "おせわに なりました。また きますね！",
+        pron: "오세와니 나리마시타. 마타 키마스네!",
+        meaning: "신세 많이 졌습니다. 또 올게요!",
+        tip: "숙소·호스텔 체크아웃 인사. 함께 어울렸던 여행자에게는 '気をつけてね、またどこかで！' 한 마디까지." },
+      { id: "t38", cat: "street", label: "🛍️ 편의점·쇼핑·길", level: "safe", levelText: "편의점 추천",
+        jp: "この辺のおすすめ、ありますか？",
+        hira: "このへんの おすすめ、ありますか？",
+        pron: "코노헨노 오스스메, 아리마스카?",
+        meaning: "이 근처 추천 뭐 있어요?",
+        tip: "편의점·매장 점원에게. '新商品'(신상품)·'期間限定'(한정)을 붙이면 일본인도 대화를 즐깁니다." },
+      { id: "t39", cat: "street", label: "🛍️ 편의점·쇼핑·길", level: "safe", levelText: "간식 첫 마디",
+        jp: "これ、何ですか？おいしそうですね。",
+        hira: "これ、なんですか？おいしそうですね。",
+        pron: "코레, 난데스카? 오이시소-데스네.",
+        meaning: "이거 뭐예요? 맛있어 보이네요.",
+        tip: "편의점 신상품·와가시·디저트 앞에서. 상대가 설명해 주면 'おすすめですか？'로 이어가세요." },
+      { id: "t40", cat: "street", label: "🛍️ 편의점·쇼핑·길", level: "safe", levelText: "길 묻기",
+        jp: "すみません、この辺に〇〇ありますか？",
+        hira: "すみません、このへんに 〇〇 ありますか？",
+        pron: "스미마셍, 코노헨니 〇〇 아리마스카?",
+        meaning: "죄송해요, 이 근처에 〇〇 있어요?",
+        tip: "지도 화면을 함께 보여주면 발음 실수도 바로 잡힙니다. 〇〇에 가게 이름·역 이름을 넣으세요." },
+      { id: "t41", cat: "street", label: "🛍️ 편의점·쇼핑·길", level: "safe", levelText: "거리 확인",
+        jp: "ここから歩いて何分くらいですか？",
+        hira: "ここから あるいて なんぷんくらいですか？",
+        pron: "코코카라 아루이테 난푼쿠라이데스카?",
+        meaning: "여기서 걸어서 몇 분쯤 걸려요?",
+        tip: "길을 알려준 사람에게 감사한 뒤 가볍게 한 마디 더. 'すぐそこです'(바로 거기예요)라는 답에 'ありがとうございます、助かりました！'로 마무리하세요." },
+      { id: "t42", cat: "street", label: "🛍️ 편의점·쇼핑·길", level: "safe", levelText: "사진 부탁",
+        jp: "すみません、写真撮ってもらえますか？",
+        hira: "すみません、しゃしん とってもらえますか？",
+        pron: "스미마셍, 샤신 톳테 모라에마스카?",
+        meaning: "죄송해요, 사진 좀 찍어주실 수 있어요?",
+        tip: "더 공손하게는 '撮っていただけますか？'. 찍은 뒤 'お上手ですね、ありがとうございます！'로 칭찬하면 대화가 열립니다." },
+      { id: "t43", cat: "street", label: "🛍️ 편의점·쇼핑·길", level: "friendly", levelText: "같이 사진",
+        jp: "よかったら一緒に撮りませんか？",
+        hira: "よかったら いっしょに とりませんか？",
+        pron: "요캇타라 잇쇼니 토리마셍카?",
+        meaning: "괜찮으시면 같이 찍지 않을래요?",
+        tip: "관광지·야경 스폿에서. 상대가 부담스러워하면 '全然大丈夫です'로 한 발 물러나세요." },
+      { id: "t44", cat: "street", label: "🛍️ 편의점·쇼핑·길", level: "safe", levelText: "쇼핑 추천",
+        jp: "これ、似合いますか？プレゼントなんですけど。",
+        hira: "これ、にあいますか？ぷれぜんと なんですけど。",
+        pron: "코레, 니아이마스카? 푸레젠토 난데스케도.",
+        meaning: "이거 어울릴까요? 선물인데요.",
+        tip: "쇼핑 중 점원·커플에게. 선물용이라고 하면 대화가 자연스럽게 이어지고 상대 취향도 알 수 있습니다." },
+      { id: "t45", cat: "region", label: "🗼 도쿄·요코초", level: "safe", levelText: "도쿄·요코초",
+        jp: "この辺、夜の雰囲気いいですね。よくこの辺来るんですか？",
+        hira: "このへん、よるの ふんいき いいですね。よく このへん くるんですか？",
+        pron: "코노헨, 요루노 훈이키 이이데스네. 요쿠 코노헨 쿠룬데스카?",
+        meaning: "이 근처 밤 분위기 좋네요. 여기 자주 오세요?",
+        tip: "시부야·에비스 요코초·신주쿠 골든가이에서. 작은 가게가 많은 만큼 목소리 톤은 낮추고, 거절 신호가 오면 바로 물러나세요." },
+      { id: "t46", cat: "region", label: "🗼 도쿄·골든가이", level: "safe", levelText: "도쿄·골목",
+        jp: "おしゃれですね、この街。住んでるんですか？",
+        hira: "おしゃれですね、この まち。すんでるんですか？",
+        pron: "오샤레데스네, 코노 마치. 순데룬데스카?",
+        meaning: "이 동네 멋지네요. 여기 사세요?",
+        tip: "골든가이·요코초처럼 작은 가게가 많은 골목에서. 주민·단골 여부로 대화를 이어가세요." },
+      { id: "t47", cat: "region", label: "🐙 오사카·난바", level: "friendly", levelText: "오사카·코나몬",
+        jp: "お好み焼きとか、おすすめのお店あります？",
+        hira: "おこのみやきとか、おすすめの おみせ あります？",
+        pron: "오코노미야키토카, 오스스메노 오미세 아리마스?",
+        meaning: "오코노미야키 같은 거 추천 가게 있어요?",
+        tip: "오사카·난바·우라난바에서. 리액션이 큰 도시라 'めっちゃ好きです！'처럼 감정을 실어 말하면 잘 통합니다." },
+      { id: "t48", cat: "region", label: "🐙 오사카·우라난바", level: "friendly", levelText: "오사카·리액션",
+        jp: "めっちゃ面白いですね！関西の人ってやっぱり明るいですね。",
+        hira: "めっちゃ おもしろいですね！かんさいの ひとって やっぱり あかるいですね。",
+        pron: "멧챠 오모시로이데스네! 칸사이노 히토테 얏파리 아카루이데스네.",
+        meaning: "엄청 재밌으시네요! 간사이 분들은 역시 밝으시네요.",
+        tip: "오사카 사람들은 '간사이=밝다'는 말을 좋아합니다. 너무 과하지 않게 한 번만, 웃으며." },
+      { id: "t49", cat: "region", label: "🍜 후쿠오카·하카타", level: "safe", levelText: "후쿠오카·야타이",
+        jp: "屋台、よく行くんですか？おすすめの屋台あります？",
+        hira: "やたい、よく いくんですか？おすすめの やたい あります？",
+        pron: "야타이, 요쿠 이쿤데스카? 오스스메노 야타이 아리마스카?",
+        meaning: "포장마차 자주 가세요? 추천 야타이 있어요?",
+        tip: "후쿠오카 나카스·텐진 야타이는 좌석이 8~10석이라 옆자리와 섞이기 좋습니다. 현금 준비도 잊지 마세요." },
+      { id: "t50", cat: "region", label: "🍜 후쿠오카·하카타", level: "safe", levelText: "후쿠오카·라멘",
+        jp: "博多ラーメン、どこがおいしいですか？替え玉って何ですか？",
+        hira: "はかた らーめん、どこが おいしいですか？かえだまって なんですか？",
+        pron: "하카타 라-멘, 도코가 오이시이데스카? 카에다맛테 난데스카?",
+        meaning: "하카타 라멘 어디가 맛있어요? '카에다마'가 뭐예요?",
+        tip: "후쿠오카 현지인 추천 받기. '替え玉'(면 추가)를 모르는 척 물으면 친절하게 알려줍니다." },
+      { id: "t51", cat: "region", label: "🌺 오키나와·나하", level: "friendly", levelText: "오키나와·아와모리",
+        jp: "泡盛、おすすめありますか？シークヮーサーも好きです。",
+        hira: "あわもり、おすすめ ありますか？しーくわーさーも すきです。",
+        pron: "아와모리, 오스스메 아리마스카? 시-쿠와-사-모 스키데스.",
+        meaning: "아와모리 추천 있어요? 시쿠와사도 좋아해요.",
+        tip: "오키나와 마쓰야마·구모지·국제거리 술집에서. 시쿠와사(오키나와 감귤)를 좋아한다고 하면 현지인이 반가워합니다." },
+      { id: "t52", cat: "region", label: "🌺 오키나와·차탄", level: "safe", levelText: "오키나와·라이브",
+        jp: "はいさい！この近くでライブが見れるお店、ありますか？",
+        hira: "はいさい！この ちかくで らいぶが みれる おみせ、ありますか？",
+        pron: "하이사이! 코노 치카쿠데 라이부가 미레루 오미세, 아리마스카?",
+        meaning: "하이사이! 이 근처에 라이브 볼 수 있는 가게 있어요?",
+        tip: "차탄 아메리칸빌리지·코자 음악의 거리에서. 'はいさい' 인사만 써도 오키나와 사람은 크게 반가워합니다." },
+      { id: "t53", cat: "wait", label: "🚬 웨이팅·흡연실", level: "safe", levelText: "줄 확인",
+        jp: "これ、並んでるんですか？",
+        hira: "これ、ならんでるんですか？",
+        pron: "코레, 나란데룬데스카?",
+        meaning: "이거 줄 서는 건가요?",
+        tip: "인기 가게 앞에서. 줄의 맨 뒤에 서기 전에 확인하는 필수 문장이자 자연스러운 대화의 시작입니다." },
+      { id: "t54", cat: "wait", label: "🚬 웨이팅·흡연실", level: "safe", levelText: "흡연실 확인",
+        jp: "すみません、ここ喫煙所ですか？",
+        hira: "すみません、ここ きつえんじょですか？",
+        pron: "스미마셍, 코코 키츠엔죠데스카?",
+        meaning: "죄송해요, 여기 흡연실인가요?",
+        tip: "흡연실·흡연 구역 입구에서. 표지판이 애매할 때 물어보면 대화 상대를 쉽게 만날 수 있습니다." },
+      { id: "t55", cat: "order", label: "🍺 주문·계산", level: "safe", levelText: "추천 메뉴",
+        jp: "おすすめは何ですか？",
+        hira: "おすすめは なんですか？",
+        pron: "오스스메와 난데스카?",
+        meaning: "추천은 뭐예요?",
+        tip: "'教えてください'보다 회화체라 친근합니다. 점원·옆자리 모두에게 쓸 수 있습니다." },
+      { id: "t56", cat: "order", label: "🍺 주문·계산", level: "safe", levelText: "재료 확인",
+        jp: "これ、何が入ってますか？",
+        hira: "これ、なにが はいってますか？",
+        pron: "코레, 나니가 하이테마스카?",
+        meaning: "이거 뭐가 들어가요?",
+        tip: "알레르기·못 먹는 재료가 있을 때 주문 전에 꼭. '〇〇は大丈夫ですか？'로 이어가세요." },
+      { id: "t57", cat: "manner", label: "🙇 거절·매너 대처", level: "safe", levelText: "일행에게 인사",
+        jp: "お友達ですか？こんばんは、急にすみません。",
+        hira: "おともだちですか？こんばんは、きゅうに すみません。",
+        pron: "오토모다치데스카? 콘방와, 큐-니 스미마셍.",
+        meaning: "친구분이세요? 안녕하세요, 갑자기 죄송해요.",
+        tip: "상대 일행에게도 같은 예의를. 한 명만 몰아붙이지 않고 일행에게 인사하면 호감이 배가 됩니다." },
+      { id: "t58", cat: "manner", label: "🙇 거절·매너 대처", level: "warn", levelText: "부드러운 거절",
+        jp: "あ、大丈夫です。ありがとうございます。",
+        hira: "あ、だいじょうぶです。ありがとうございます。",
+        pron: "아, 다이죠-부데스. 아리가토-고자이마스.",
+        meaning: "아, 괜찮아요. 감사합니다.",
+        tip: "권유를 거절할 때도 이 한 마디면 부드럽게 끝납니다. 거절 후에는 'すみません'을 반복하지 말고 자연스럽게 넘어가세요." },
+      { id: "t59", cat: "manner", label: "🙇 거절·매너 대처", level: "friendly", levelText: "술 권유 거절",
+        jp: "もう結構です、ありがとう。ゆっくり飲んでください。",
+        hira: "もう けっこうです、ありがとう。ゆっくり のんで ください。",
+        pron: "모- 켁코-데스, 아리가토. 윳쿠리 논데 쿠다사이.",
+        meaning: "이제 괜찮아요, 고마워요. 천천히 드세요.",
+        tip: "술 권유가 부담스러울 때 잔을 가득 채워 두면 '그만'의 신호. 무리한 '一気' 강요는 알하라로 인식됩니다." },
+      { id: "t60", cat: "manner", label: "🙇 거절·매너 대처", level: "safe", levelText: "거절 뒤 마무리",
+        jp: "わかります！またお話しできたらうれしいです。",
+        hira: "わかります！また おはなし できたら うれしいです。",
+        pron: "와카리마스! 마타 오하나시데키타라 우레시이데스.",
+        meaning: "그렇군요! 또 얘기 나눌 수 있으면 좋겠어요.",
+        tip: "연락처 교환을 거절당했을 때 깔끔하게 마무리하는 정석. 미련 없이 인사하면 오히려 호감이 남습니다." },
+      { id: "t61", cat: "manner", label: "🙇 거절·매너 대처", level: "safe", levelText: "못 알아들었을 때",
+        jp: "すみません、ちょっと聞こえなかったので、もう一度お願いします。",
+        hira: "すみません、ちょっと きこえなかったので、もういちど おねがいします。",
+        pron: "스미마셍, 춋토 키코에나캇타노데, 모- 이치도 오네가이시마스.",
+        meaning: "죄송해요, 잘 안 들려서요. 한 번 더 부탁해요.",
+        tip: "시끄러운 술집에서 못 알아들었을 때. 당황하지 말고 웃으며 'ゆっくりお願いします'와 함께 쓰면 좋습니다." },
+      { id: "t62", cat: "manner", label: "🙇 거절·매너 대처", level: "safe", levelText: "취한 상대 배려",
+        jp: "大丈夫ですか？無理しないでくださいね。",
+        hira: "だいじょうぶですか？むり しないで くださいね。",
+        pron: "다이죠-부데스카? 무리 시나이데 쿠다사이네.",
+        meaning: "괜찮아요? 무리하지 마세요.",
+        tip: "상대가 많이 취한 것 같으면 그날은 연락처를 묻지 말고 귀가를 배려하세요. 이 한 마디가 가장 큰 호감입니다." }
     ];
 
     const FLIRT_DATA = [
@@ -838,7 +1353,169 @@
         hira: "かんこく いったこと あります？こんど きたら おいしい おみせ あんない しますよ。",
         pron: "칸코쿠 잇타코토 아리마스? 콘도 키타라 오이시이 오미세 안나이 시마스요.",
         meaning: "한국 가보신 적 있어요? 다음에 오시면 맛집 안내해 드릴게요.",
-        tip: "K-POP·한국 드라마·삼겹살 등 가벼운 주제로 이어가고, 정치·역사 이야기는 피하세요." }
+        tip: "K-POP·한국 드라마·삼겹살 등 가벼운 주제로 이어가고, 정치·역사 이야기는 피하세요." },
+      { id: "f12", cat: "compliment", label: "👏 구체적 칭찬", level: "safe", levelText: "Safe · 액세서리",
+        jp: "そのピアス、可愛いですね。そういうの好きです。",
+        hira: "その ぴあす、かわいいですね。そういうの すきです。",
+        pron: "소노 피아스, 카와이이데스네. 소-이우노 스키데스.",
+        meaning: "그 피어스 귀엽네요. 그런 스타일 좋아해요.",
+        tip: "'카와이'를 쓰더라도 특정 아이템 하나에만. '그런 거 좋아해요(そういうの好きです)'를 붙이면 내 취향 고백이 됩니다." },
+      { id: "f13", cat: "compliment", label: "👏 구체적 칭찬", level: "safe", levelText: "Safe · 목소리",
+        jp: "声の感じ、いいですね。",
+        hira: "こえの かんじ、いいですね。",
+        pron: "코에노 칸지, 이이데스네.",
+        meaning: "목소리 느낌 좋네요.",
+        tip: "대화 중반에 한 번만. 외모가 아닌 '느낌'이라 부담이 적고, 들은 사람이 오래 기억합니다." },
+      { id: "f14", cat: "compliment", label: "👏 구체적 칭찬", level: "safe", levelText: "Safe · 생각",
+        jp: "そういう考え方、いいですね。",
+        hira: "そういう かんがえかた、いいですね。",
+        pron: "소-이우 캉가에카타, 이이데스네.",
+        meaning: "그런 사고방식 좋네요.",
+        tip: "상대가 자신의 의견을 말했을 때. 평가(センスいい) 대신 공감으로 받아주는 안전한 칭찬입니다." },
+      { id: "f15", cat: "compliment", label: "👏 구체적 칭찬", level: "safe", levelText: "Safe · 분위기",
+        jp: "雰囲気が素敵ですね。話してて落ち着きます。",
+        hira: "ふんいきが すてきですね。はなしてて おちつきます。",
+        pron: "훈이키가 스테키데스네. 하나시테테 오치츠키마스.",
+        meaning: "분위기가 참 좋으시네요. 얘기하니까 마음이 편해요.",
+        tip: "'きれい'보다 '雰囲気(분위기)'가 훨씬 안전. 얘기하다 편해졌다는 말은 진심으로 들립니다." },
+      { id: "f16", cat: "flirt", label: "💫 호감·플러팅", level: "friendly", levelText: "Friendly · 즐거움",
+        jp: "一緒にいると楽しいです。",
+        hira: "いっしょに いると たのしいです。",
+        pron: "잇쇼니 이루토 타노시이데스.",
+        meaning: "같이 있으면 즐거워요.",
+        tip: "호감을 가장 안전하게 표현하는 말. 'もっと話したい'와 함께 쓰면 다음 만남으로 이어지기 좋습니다." },
+      { id: "f17", cat: "flirt", label: "💫 호감·플러팅", level: "friendly", levelText: "Friendly · 구체 호감",
+        jp: "そういうところ、いいなって思います。",
+        hira: "そういう ところ、いいなって おもいます。",
+        pron: "소-이우 토코로, 이이나-테 오모이마스.",
+        meaning: "그런 점이 좋다고 생각해요.",
+        tip: "방금 상대가 한 행동·말을 콕 집어. 구체적일수록 진심이 전해집니다." },
+      { id: "f18", cat: "flirt", label: "💫 호감·플러팅", level: "bold", levelText: "Bold · 여운",
+        jp: "今日ちょっと、特別な夜になりました。",
+        hira: "きょう ちょっと、とくべつな よるに なりました。",
+        pron: "쿄- 춋토, 토쿠베츠나 요루니 나리마시타.",
+        meaning: "오늘 왠지 특별한 밤이 된 것 같아요.",
+        tip: "분위기가 무르익었을 때만. 헤어지기 직전에 가볍게 던지는 편이 부담이 적습니다." },
+      { id: "f19", cat: "flirt", label: "💫 호감·플러팅", level: "bold", levelText: "Bold · 더 듣기",
+        jp: "〇〇さんの話、もっと聞きたいです。",
+        hira: "〇〇さんの はなし、もっと ききたいです。",
+        pron: "〇〇산노 하나시, 못토 키키타이데스.",
+        meaning: "〇〇 씨 얘기 더 듣고 싶어요.",
+        tip: "이름+상(さん)을 불러주며. 상대를 주인공으로 만드는 가장 세련된 호감 표현입니다." },
+      { id: "f20", cat: "flirt", label: "💫 호감·플러팅", level: "friendly", levelText: "Friendly · 휴일 화제",
+        jp: "休みの日って、何してることが多いですか？",
+        hira: "やすみの ひって、なに してることが おおいですか？",
+        pron: "야스미노 히테, 나니 시테루코토가 오-이데스카?",
+        meaning: "휴일엔 보통 뭐 하면서 지내요?",
+        tip: "설문에서 '휴일 보내는 법'은 대화가 잘 풀리는 주제. 직업·수입을 캐묻는 대신 이걸로 시작하세요." },
+      { id: "f21", cat: "flirt", label: "💫 호감·플러팅", level: "friendly", levelText: "Friendly · 요즘 관심사",
+        jp: "最近、何かハマってるものあります？",
+        hira: "さいきん、なにか はまってるもの あります？",
+        pron: "사이킨, 나니카 하맛테루모노 아리마스?",
+        meaning: "요즘 빠진 거 있어요?",
+        tip: "상대가 좋아하는 걸 얘기하게 만드는 질문. 듣기 7 : 말하기 3의 황금 질문입니다." },
+      { id: "f22", cat: "flirt", label: "💫 호감·플러팅", level: "bold", levelText: "Bold · 고전 밈",
+        jp: "月が綺麗ですね。",
+        hira: "つきが きれいですね。",
+        pron: "츠키가 키레이데스네.",
+        meaning: "달이 아름답네요.",
+        tip: "나쓰메 소세키의 간접 고백으로 유명한 밈. 지금은 농담으로 쓰이니 진지하게 쓰면 오그라듭니다. 분위기 있을 때 가볍게만." },
+      { id: "f23", cat: "line", label: "💬 LINE·인스타", level: "safe", levelText: "Safe · 맛집 핑계",
+        jp: "今度おすすめのお店、送りますね。LINE教えてもらえますか？",
+        hira: "こんど おすすめの おみせ、おくりますね。ライン おしえて もらえますか？",
+        pron: "콘도 오스스메노 오미세, 오쿠리마스네. 라인 오시에테 모라에마스카?",
+        meaning: "다음에 추천 맛집 보내드릴게요. LINE 알려주실래요?",
+        tip: "'보낼 이유'를 만드는 정석. 사진·맛집 둘 중 대화에 나온 소재를 그대로 쓰세요." },
+      { id: "f24", cat: "line", label: "💬 LINE·인스타", level: "safe", levelText: "Safe · 인스타",
+        jp: "インスタやってますか？写真見せたいので、交換しませんか？",
+        hira: "いんすた やってますか？しゃしん みせたいので、こうかん しませんか？",
+        pron: "인스타 야테마스카? 샤신 미세타이노데, 코-칸 시마센카?",
+        meaning: "인스타 하세요? 사진 보여드리고 싶어서요.",
+        tip: "인스타는 LINE보다 가볍게 느껴져 거절 부담이 적습니다. 상대가 타메구치일 때는 'インスタやってる？'도 OK." },
+      { id: "f25", cat: "line", label: "💬 LINE·인스타", level: "friendly", levelText: "Friendly · 자연스러운 타이밍",
+        jp: "そういえば、まだ連絡先交換してなかったですね。",
+        hira: "そういえば、まだ れんらくさき こうかん してなかったですね。",
+        pron: "소-이에바, 마다 렌라쿠사키 코-칸 시테나캇타데스네.",
+        meaning: "그러고 보니 아직 연락처 교환 안 했네요.",
+        tip: "이미 대화가 오간 뒤에. 자연스럽게 떠올린 척 물어보면 부담이 확 줄어듭니다." },
+      { id: "f26", cat: "line", label: "💬 LINE·인스타", level: "friendly", levelText: "Friendly · 대화 속편",
+        jp: "この前の話の続き、したいなって思って。",
+        hira: "このまえの はなしの つづき、したいなって おもって。",
+        pron: "코노마에노 하나시노 츠즈키, 시타이나-테 오모테.",
+        meaning: "아까 얘기 계속 하고 싶어서요.",
+        tip: "LINE 교환을 청할 때 '대화가 즐거웠다'는 신호를 함께 주는 표현입니다." },
+      { id: "f27", cat: "line", label: "💬 LINE·인스타", level: "safe", levelText: "Safe · 늦은 답장",
+        jp: "LINE遅くなってごめんなさい。",
+        hira: "ライン おそくなって ごめんなさい。",
+        pron: "라인 오소쿠낫테 고멘나사이.",
+        meaning: "LINE 늦어서 미안해요.",
+        tip: "일본은 2~3일에 한 번 답장도 흔합니다. 사과는 한 번이면 충분. 타메구치로는 '遅くなってごめんね'." },
+      { id: "f28", cat: "line", label: "💬 LINE·인스타", level: "safe", levelText: "Safe · 읽씹 대응",
+        jp: "返事はいつでも大丈夫です。忙しいときは無理しないでくださいね。",
+        hira: "へんじは いつでも だいじょうぶです。いそがしいときは むり しないで くださいね。",
+        pron: "헨지와 이츠데모 다이죠-부데스. 이소가시이토키와 무리 시나이데 쿠다사이네.",
+        meaning: "답장은 언제든 괜찮아요. 바쁠 때는 무리하지 마세요.",
+        tip: "읽씹이 흔한 일본에서 재촉 대신 여유를 주는 말. 상대의 부담을 덜어 오히려 답장이 빨라집니다." },
+      { id: "f29", cat: "line", label: "💬 LINE·인스타", level: "friendly", levelText: "Friendly · 연락 빈도",
+        jp: "連絡って、毎日するのと、たまにするのと、どっちが楽ですか？",
+        hira: "れんらくって、まいにち するのと、たまに するのと、どっちが らくですか？",
+        pron: "렌라쿳테, 마이니치 스루노토, 타마니 스루노토, 돗치가 라쿠데스카?",
+        meaning: "연락은 매일 하는 거랑 가끔 하는 거 중 뭐가 편해요?",
+        tip: "추측 대신 한 번 물어보기. 한국식 '보고 문화'를 강요하지 않는 세련된 배려입니다." },
+      { id: "f30", cat: "line", label: "💬 LINE·인스타", level: "safe", levelText: "Safe · 전화 예절",
+        jp: "今、ちょっと電話大丈夫？",
+        hira: "いま、ちょっと でんわ だいじょうぶ？",
+        pron: "이마, 춋토 덴와 다이죠-부?",
+        meaning: "지금 잠깐 전화 괜찮아?",
+        tip: "일본은 예고 없는 전화를 싫어하는 사람이 많습니다. 반드시 이 한 마디를 먼저. 정중하게는 '今お電話大丈夫ですか？'." },
+      { id: "f31", cat: "date", label: "🌙 첫 데이트·애프터", level: "friendly", levelText: "Friendly · 2차 제안",
+        jp: "もう一杯だけ、どうですか？この近くにいい店あるんですけど。",
+        hira: "もう いっぱいだけ、どうですか？この ちかくに いい みせ あるんですけど。",
+        pron: "모- 입파이 다케, 도-데스카? 코노 치카쿠니 이이 미세 아룬데스케도.",
+        meaning: "한 잔만 더 어때요? 근처에 좋은 데 있는데.",
+        tip: "대화 30분~1시간 후에 한 번만. NO면 깔끔하게 연락처만 묻고 마무리하세요." },
+      { id: "f32", cat: "date", label: "🌙 첫 데이트·애프터", level: "safe", levelText: "Safe · 다음 약속",
+        jp: "来週か再来週、ごはんでもどうですか？",
+        hira: "らいしゅうか さらいしゅう、ごはんでも どうですか？",
+        pron: "라이슈-카 사라이슈-, 고한다데모 도-데스카?",
+        meaning: "다음 주나 다다음 주에 밥 한 끼 어때요?",
+        tip: "날짜 후보 2개를 주는 것이 정석. 'デートしよう'보다 'ごはん'이 훨씬 가볍습니다." },
+      { id: "f33", cat: "date", label: "🌙 첫 데이트·애프터", level: "safe", levelText: "Safe · 관심사 데이트",
+        jp: "〇〇に行ってみたいんですけど、一緒にどうですか？",
+        hira: "〇〇に いってみたいんですけど、いっしょに どうですか？",
+        pron: "〇〇니 잇테미타인데스케도, 잇쇼니 도-데스카?",
+        meaning: "〇〇 가보고 싶은데 같이 갈래요?",
+        tip: "상대가 좋아한다고 했던 곳·음식·전시를 〇〇에 넣으세요. '기억하고 있었다'는 신호가 됩니다." },
+      { id: "f34", cat: "date", label: "🌙 첫 데이트·애프터", level: "safe", levelText: "Safe · 가벼운 약속",
+        jp: "仕事帰りに、軽くごはんでもどうですか？",
+        hira: "しごとがえりに、かるく ごはんでも どうですか？",
+        pron: "시고토가에리니, 카루쿠 고한다데모 도-데스카?",
+        meaning: "퇴근길에 가볍게 밥 어때요?",
+        tip: "첫 약속은 1시간 정도가 부담 없습니다. 카페·라운지·가벼운 식사부터." },
+      { id: "f35", cat: "date", label: "🌙 첫 데이트·애프터", level: "safe", levelText: "Safe · 일정 묻기",
+        jp: "都合のいい日、教えてください。無理だったら全然大丈夫です。",
+        hira: "つごうの いい ひ、おしえて ください。むりだったら ぜんぜん だいじょうぶです。",
+        pron: "츠고-노 이이 히, 오시에테 쿠다사이. 무리닷타라 젠젠 다이죠-부데스.",
+        meaning: "괜찮은 날 알려주세요. 어려우면 정말 괜찮아요.",
+        tip: "상대가 날짜를 먼저 말하면 호감 신호. 여유를 주는 한 마디가 수락률을 높입니다." },
+      { id: "f36", cat: "date", label: "🌙 첫 데이트·애프터", level: "friendly", levelText: "Friendly · 애프터",
+        jp: "今日本当に楽しかったです。また会いたいなって思いました。",
+        hira: "きょう ほんとうに たのしかったです。また あいたいなって おもいました。",
+        pron: "쿄- 혼토-니 타노시캇타데스. 마타 아이타이나-테 오모이마시타.",
+        meaning: "오늘 정말 즐거웠어요. 또 보고 싶다고 생각했어요.",
+        tip: "헤어지기 직전에. 'また会いたい'를 쌓아가는 것이 일본식 호감 표현의 정석입니다." },
+      { id: "f37", cat: "korea", label: "🇰🇷 한국 화제", level: "safe", levelText: "Safe · K-POP",
+        jp: "K-POPとか韓国ドラマ、好きですか？",
+        hira: "けーぽっぷとか かんこくどらま、すきですか？",
+        pron: "케-팝토카 칸코쿠도라마, 스키데스카?",
+        meaning: "K-POP이나 한국 드라마 좋아해요?",
+        tip: "상대가 좋아하면 '誰が好きですか？'로. 한류를 강요하지 말고 가볍게 묻는 것이 포인트입니다." },
+      { id: "f38", cat: "korea", label: "🇰🇷 한국 화제", level: "friendly", levelText: "Friendly · 한국어 퀴즈",
+        jp: "これ、韓国語で何て言うか知ってます？",
+        hira: "これ、かんこくごで なんて いうか しってます？",
+        pron: "코레, 칸코쿠고데 난테 이우카 싯테마스?",
+        meaning: "이거 한국어로 뭐라고 하는지 알아요?",
+        tip: "인사말·음식 이름 퀴즈로 분위기를 띄우기. 외모 칭찬을 한국어로 가르치는 건 초면엔 피하세요." }
     ];
 
     const CHECKLIST_ITEMS = [
@@ -953,12 +1630,43 @@
       });
     }
 
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function goToRequest(queryText) {
+      switchTab("request");
+      const ta = document.getElementById("reqContent");
+      if (queryText) {
+        ta.value = '상황: "' + queryText + '" — 이런 상황에 쓸 멘트를 추가해 주세요.';
+      }
+      ta.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => ta.focus({ preventScroll: true }), 250);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 3600);
+    }
+
     function renderGrid(gridId, list, cat) {
       const grid = document.getElementById(gridId);
       grid.innerHTML = "";
       const filtered = filterList(list, cat);
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="info-card" style="grid-column:1/-1; text-align:center;"><p>조건에 맞는 카드가 없어요. 검색어나 필터를 풀어 보세요.</p></div>`;
+        const lead = searchQuery
+          ? '“' + escapeHtml(searchQuery) + '”에 맞는 멘트를 찾지 못했어요.'
+          : "조건에 맞는 멘트를 찾지 못했어요.";
+        grid.innerHTML = `<div class="info-card empty-state" style="grid-column:1/-1;">
+          <p class="empty-lead">🔍 ${lead}</p>
+          <p class="empty-msg">찾는 멘트가 없나요? 요청 남겨 주시면 무조건 3시간 이내에 답변·추가해 드려요!</p>
+          <button class="req-cta" type="button">💬 요청 남기기</button>
+        </div>`;
+        grid.querySelector(".req-cta").addEventListener("click", () => goToRequest(searchQuery));
         return;
       }
       filtered.forEach(item => grid.appendChild(buildCard(item)));
@@ -1043,6 +1751,12 @@
       searchQuery = "";
       searchClear.style.display = "none";
       renderAll();
+    });
+
+    document.getElementById("requestForm").addEventListener("submit", function() {
+      showToast("접수 완료! 3시간 이내에 답변·추가해 드릴게요.");
+      const form = this;
+      setTimeout(() => { form.reset(); }, 600);
     });
 
     document.getElementById("modalSpeakBtn").addEventListener("click", () => {
