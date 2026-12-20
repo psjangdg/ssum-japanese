@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>썸타는 일본어 — 일본 여행 실전 말걸기·플러팅 회화 카드</title>
+  <meta name="description" content="일본 이자카야·바·카페에서 현지인과 자연스럽게 말 트고 썸 타는 실전 일본어 회화 카드, 호감 매너, 더치페이·LINE 교환 팁까지 한눈에 확인하세요." />
+  <meta property="og:title" content="썸타는 일본어 — 일본 여행 실전 말걸기·플러팅 회화 카드" />
+  <meta property="og:description" content="이자카야 옆자리 첫 마디부터 호감 가는 칭찬, LINE 교환, 비호감 금기 TOP 7까지 바로 눌러 쓰는 모바일 회화 수첩." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://psjangdg.github.io/ssum-japanese/" />
+  <meta property="og:site_name" content="썸타는 일본어" />
+  <link rel="canonical" href="https://psjangdg.github.io/ssum-japanese/" />
+  <style>
+    /*
+     * Look candidates considered:
+     * 1. Tokyo/Osaka alleyway izakaya wooden counter under warm chochin lanterns (deep charcoal #111217 + lantern amber #FF9F43 + sakura coral #FF6B81)
+     * 2. Bright daytime JR train ticket & station signboard (mint green + steel white)
+     * 3. Vintage pocket phrasebook on cream linen paper
+     * Chosen: #1 — Evening izakaya counter & chochin lantern deck. Matches the exact moment a Korean traveler opens this at a bar or street in Japan: warm, low-glare night ground (#111217) with high-contrast cream ink (#F7F3EC) and lantern-amber accents.
+     */
+    :root {
+      --bg: #111217;
+      --bg-elev: #191B23;
+      --bg-card: #1F222C;
+      --bg-card-hover: #262A36;
+      --border: rgba(255, 243, 224, 0.10);
+      --border-strong: rgba(255, 159, 67, 0.35);
+      --text: #F7F3EC;
+      --text-sub: #C4BEB3;
+      --text-muted: #8E897F;
+      --amber: #FF9F43;
+      --amber-soft: rgba(255, 159, 67, 0.14);
+      --coral: #FF6B81;
+      --coral-soft: rgba(255, 107, 129, 0.14);
+      --mint: #4CD1A0;
+      --mint-soft: rgba(76, 209, 160, 0.14);
+      --danger: #FF5E57;
+      --danger-soft: rgba(255, 94, 87, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-display: "Do Hyeon", "Jua", "Pretendard", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    /* Header with subtle chochin lantern glow */
+    .hero {
+      position: relative;
+      background: radial-gradient(120% 100% at 85% 0%, rgba(255, 159, 67, 0.18) 0%, rgba(255, 107, 129, 0.08) 45%, rgba(25, 27, 35, 0.95) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lantern-svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .hero p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+    .fav-toggle-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .fav-toggle-btn.active {
+      background: var(--amber);
+      color: #111217;
+    }
+
+    /* Search bar */
+    .search-wrap {
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 40px 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--amber);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 36px;
+      min-height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Main navigation tabs */
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .main-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      min-height: 44px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .tab-btn:active { transform: scale(0.97); }
+    .tab-btn.active {
+      background: var(--amber);
+      color: #111217;
+      border-color: var(--amber);
+    }
+
+    /* Sub-filter pills */
+    .sub-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .sub-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-btn.active {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: #FFD1D8;
+      font-weight: 600;
+    }
+
+    /* Grid layout for desktop/tablet, single col for phone */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 700px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Phrase card */
+    .phrase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .badge.safe { background: var(--mint-soft); color: var(--mint); }
+    .badge.friendly { background: var(--amber-soft); color: var(--amber); }
+    .badge.bold { background: var(--coral-soft); color: var(--coral); }
+    .badge.warn { background: var(--danger-soft); color: var(--danger); }
+
+    .star-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .star-btn.saved {
+      color: var(--amber);
+      border-color: var(--border-strong);
+      background: var(--amber-soft);
+    }
+
+    .jp-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .hira-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .ko-pron {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--amber);
+      margin-top: 6px;
+    }
+    .ko-meaning {
+      font-size: 15px;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .tip-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .act-btn {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .act-btn.primary {
+      background: rgba(255, 159, 67, 0.16);
+      border-color: var(--border-strong);
+      color: #FFD09E;
+    }
+    .act-btn:active { transform: scale(0.98); }
+
+    /* Info / Guide / Manner sections */
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .info-card h2, .info-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .info-card p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+    .info-card p:last-child { margin-bottom: 0; }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .check-row:last-child { margin-bottom: 0; }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .check-row.done .check-box {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #111217;
+    }
+    .check-row.done .check-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .stat-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--amber);
+    }
+    .stat-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* AdSense placeholder box (for web deployment preview; clean & unobtrusive) */
+    .ad-slot {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.02);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Fullscreen Yubisashi (Show-to-other-person) modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 11, 15, 0.96);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .modal-jp {
+      font-size: clamp(28px, 7vw, 46px);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.35;
+      max-width: 680px;
+      word-break: keep-all;
+    }
+    .modal-hira {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+    .modal-ko {
+      font-size: 18px;
+      color: var(--amber);
+      margin-top: 18px;
+      font-weight: 600;
+    }
+    .modal-meaning {
+      font-size: 16px;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+    .modal-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      width: 100%;
+      max-width: 360px;
+    }
+    .modal-btns button {
+      flex: 1;
+      min-height: 50px;
+      border-radius: 14px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .modal-speak {
+      background: var(--amber);
+      color: #111217;
+      border-color: var(--amber) !important;
+    }
+    .modal-close {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .footer button.link-btn {
+      background: none; border: none; padding: 0;
+      color: var(--text-sub); font: inherit; cursor: pointer;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <svg class="lantern-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="16" y="3" width="8" height="3" rx="1.5" fill="#FF9F43"/>
+            <ellipse cx="20" cy="20" rx="11" ry="13" fill="#FF6B81" fill-opacity="0.22" stroke="#FF9F43" stroke-width="2"/>
+            <path d="M10 15H30M9 20H31M10 25H30" stroke="#FF9F43" stroke-width="1.4" stroke-opacity="0.7"/>
+            <rect x="16" y="33" width="8" height="3" rx="1.5" fill="#FF9F43"/>
+            <line x1="20" y1="36" x2="20" y2="39" stroke="#FF9F43" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h1>썸타는 일본어</h1>
+        </div>
+        <button id="favFilterBtn" class="fav-toggle-btn" type="button">★ 저장함 (<span id="favCount">0</span>)</button>
+      </div>
+      <p>일본 이자카야·바·여행지에서 현지인과 자연스럽게 말 트고 썸 타는 실전 회화 & 매너 수첩</p>
+    </header>
+
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="상황이나 단어 검색 (예: 옆자리, 더치페이, 오키나와, 라인)" />
+      <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
+    </div>
+
+    <nav class="main-tabs" aria-label="주요 메뉴">
+      <button class="tab-btn active" data-tab="talk" type="button">🗣️ 첫 마디 카드</button>
+      <button class="tab-btn" data-tab="flirt" type="button">✨ 호감·LINE 교환</button>
+      <button class="tab-btn" data-tab="manners" type="button">🚫 비호감·문화 매너</button>
+      <button class="tab-btn" data-tab="guide" type="button">📖 이자카야·FAQ</button>
+      <button class="tab-btn" data-tab="policy" type="button">ℹ️ 안내·정책</button>
+    </nav>
+
+    <!-- TAB 1: 첫 마디 카드 -->
+    <section id="tab-talk" class="tab-panel">
+      <div id="talkPills" class="sub-pills">
+        <button class="pill-btn active" data-cat="all" type="button">전체</button>
+        <button class="pill-btn" data-cat="izakaya" type="button">🍶 이자카야·바</button>
+        <button class="pill-btn" data-cat="wait" type="button">🚬 웨이팅·흡연실</button>
+        <button class="pill-btn" data-cat="order" type="button">🍺 주문·계산</button>
+        <button class="pill-btn" data-cat="street" type="button">📸 길·사진</button>
+        <button class="pill-btn" data-cat="okinawa" type="button">🌺 오키나와</button>
+      </div>
+      <div id="talkGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB 2: 호감·LINE 교환 -->
+    <section id="tab-flirt" class="tab-panel hidden">
+      <div id="flirtPills" class="sub-pills">
+        <button class="pill-btn active" data-cat="all" type="button">전체</button>
+        <button class="pill-btn" data-cat="compliment" type="button">👏 구체적 칭찬</button>
+        <button class="pill-btn" data-cat="flirt" type="button">💫 호감·플러팅</button>
+        <button class="pill-btn" data-cat="line" type="button">💬 LINE·인스타</button>
+        <button class="pill-btn" data-cat="korea" type="button">🇰🇷 한국 화제</button>
+      </div>
+      <div id="flirtGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB 3: 비호감 TOP 7 & 문화 매너 -->
+    <section id="tab-manners" class="tab-panel hidden">
+      <div class="section-stack">
+        <div class="info-card">
+          <h2>📊 일본 현지 조사로 본 핵심 수치</h2>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-num">88.6%</div>
+              <div class="stat-desc">일본 여성이 꼽은 1순위 비호감: <strong>'끈질김(しつこい)'</strong> — 거절 시 3초 안에 물러나야 합니다.</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">67.8%</div>
+              <div class="stat-desc">첫 만남부터 <strong>'반반 더치페이'</strong> 희망 — 무조건 다 내겠다고 고집하면 오히려 부담스러워합니다.</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">47.7%</div>
+              <div class="stat-desc">LINE <strong>읽씹(既読スルー)</strong> 이유 1위: '뭐라고 답할지 몰라서'. 재촉 금지!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h2>🚫 일본 여성이 싫어하는 행동 TOP 7</h2>
+          <p><strong>1. 끈질긴 접근·연락 독촉</strong> — 답장 없다고 연달아 LINE 보내기, 거절했는데 다시 말 걸기</p>
+          <p><strong>2. 자기자랑·무용담·훈수</strong> — "내가 알려줄게"식 말투. 듣기 7 : 말하기 3이 황금비율</p>
+          <p><strong>3. 청결감 부족</strong> — 여행 중 땀 냄새, 구겨진 옷, 면도·입 냄새. 저녁 술자리 전 정돈 필수</p>
+          <p><strong>4. 점원에게 반말·짜증</strong> — 술 취해 직원에게 무례하게 굴면 호감도 즉시 0점</p>
+          <p><strong>5. 과한 거리감·갑작스러운 스킨십</strong> — 초면에 팔·어깨 터치 절대 금지</p>
+          <p><strong>6. "카와이(귀엽다)" 남발</strong> — 외모 칭찬 연발은 가벼운 속셈 신호로 보임</p>
+          <p><strong>7. 1엔 단위 계산·돈 자랑</strong> — 더치페이는 둥글게, 고마워하면 "다음엔 내가 살게요"로 마무리</p>
+        </div>
+
+        <div class="info-card">
+          <h2>✅ 오늘 밤 실전 체크리스트 (눌러서 체크)</h2>
+          <div id="checklistWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 이자카야 가이드 & FAQ (AdSense content depth) -->
+    <section id="tab-guide" class="tab-panel hidden">
+      <div class="section-stack">
+        <div class="info-card">
+          <h2>🍶 이자카야 자리세(오토시)와 주문 매너</h2>
+          <p>일본 이자카야에 들어가면 주문하지 않은 작은 기본 안주가 나오는데, 이를 <strong>오토시(お通し)</strong>라고 합니다. 1인당 약 300~500엔의 자리세 개념이며, 간사이(오사카) 지역에서는 츠키다시(突き出し)라고 부릅니다. 원치 않을 때는 자리에 앉자마자 「すみません、お通し大丈夫です」(오토시는 괜찮아요)라고 정중히 물어볼 수 있습니다.</p>
+          <p>첫 잔은 한국처럼 소주보다 <strong>생맥주(나마비루)</strong>나 하이볼로 시작하는 것이 자연스럽습니다. 계산할 때는 테이블에서 「お会計お願いします」(오카이케이 오네가이시마스)라고 말하거나 두 손가락으로 X 표시를 하면 계산서를 가져다줍니다.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>📍 지역별 분위기 차이 (도쿄 · 오사카 · 후쿠오카 · 오키나와)</h2>
+          <p><strong>도쿄 (시부야·신주쿠·에비스 요코초)</strong>: 요코초(실내 포장마차 골목) 문화가 발달해 옆자리와 자연스럽게 건배하기 좋습니다. 다만 개인 공간을 중시하므로 거절 신호가 오면 바로 물러나는 매너가 중요합니다.</p>
+          <p><strong>오사카 (난바·우라난바·텐마)</strong>: 리액션이 크고 유머에 관대해 처음 말을 트기 가장 편한 도시입니다. 타치노미(서서 마시는 술집)가 많아 부담 없이 대화하기 좋습니다.</p>
+          <p><strong>후쿠오카 (하카타·텐진·나카스 포장마차)</strong>: 야타이(노점 포장마차) 구조상 어깨를 맞대고 앉기 때문에 현지인·여행자와 자연스럽게 섞입니다.</p>
+          <p><strong>오키나와 (국제거리 야타이무라·자탄 아메리칸빌리지)</strong>: 느긋하고 열린 분위기가 강점입니다. 오키나와 방언인 「いっぺーまーさん」(진짜 맛있어요!), 「かりー」(건배!) 한 마디만 써도 현지인이 크게 반가워합니다.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>❓ 자주 묻는 질문 (FAQ)</h2>
+          <p><strong>Q. 일본어를 거의 못하는데 말 걸어도 될까요?</strong><br/>완벽한 문법보다 웃는 얼굴과 천천히 또박또박 말하는 태도가 훨씬 중요합니다. 본 앱의 <strong>[크게 보기]</strong> 버튼을 눌러 화면을 보여주고 「ゆっくりお願いします」(천천히 부탁해요)라고 말하면 대부분 친절히 반응합니다.</p>
+          <p><strong>Q. 초면부터 반말(타메구치)로 말 걸면 친근해 보이나요?</strong><br/>아닙니다. 일본에서는 초면에 반말을 쓰면 경솔하거나 무례한 사람으로 봅니다. 반드시 정중체(〜です/〜ます)로 시작하고, 상대가 먼저 편하게 말하자고 할 때 전환하세요.</p>
+          <p><strong>Q. 계산할 때 한국처럼 무조건 다 내야 호감이 가나요?</strong><br/>조사상 일본 여성의 67.8%는 첫 만남부터 반반 부담을 편하게 여깁니다. 1차를 내셨더라도 상대가 반을 내겠다고 하면 한 번만 거절하고, 「じゃあ次はおごらせてください」(그럼 다음엔 제가 살게요)로 다음 만남의 명분으로 삼는 것이 가장 세련된 방법입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 안내 & 개인정보처리방침 (AdSense 필수) -->
+    <section id="tab-policy" class="tab-panel hidden">
+      <div class="section-stack">
+        <div class="info-card">
+          <h2>ℹ️ 썸타는 일본어 서비스 소개</h2>
+          <p><strong>썸타는 일본어</strong>는 일본 여행 중 이자카야·바·카페·거리에서 현지인과 예의 바르고 자연스럽게 말 트고 친해질 수 있도록 실제 20~30대 구어체 표현과 한일 문화 매너를 정리한 무료 모바일 회화 카드 웹 서비스입니다.</p>
+          <p>모든 대화는 상호 존중과 동의를 전제로 하며, 상대가 불편해하거나 거절 의사를 보이면 즉시 대화를 마무리하는 건전한 여행 에티켓을 지향합니다.</p>
+        </div>
+        <div class="info-card">
+          <h2>🔒 개인정보처리방침</h2>
+          <p>본 사이트는 별도의 회원가입이나 서버 저장 없이 브라우저 내부 저장소(localStorage)만을 사용하여 사용자가 직접 표시한 즐겨찾기 및 체크리스트 상태를 기기에 보관합니다.</p>
+          <p>웹사이트 운영 및 서비스 개선을 위해 향후 Google AdSense 등 제3자 광고 서비스가 쿠키를 사용하여 사용자 관심사 기반 광고를 제공할 수 있으며, 사용자는 브라우저 설정 또는 Google 광고 설정을 통해 언제든 맞춤 광고를 거부할 수 있습니다.</p>
+          <p>문의: 사이트 운영자 이메일</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-label="광고 영역 안내">
+      광고 영역 (웹 배포 및 Google AdSense 승인 시 자동 노출 위치)
+    </div>
+
+    <footer class="footer">
+      <span>© 2026 썸타는 일본어 · 일본 여행 실전 말걸기·플러팅 회화</span>
+      <span><button class="link-btn" type="button" onclick="switchTab('policy')">개인정보처리방침</button> · <button class="link-btn" type="button" onclick="switchTab('guide')">이용 가이드</button></span>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Yubisashi Modal -->
+  <div id="yubisashiModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalJp">
+    <div id="modalBadge" class="modal-badge">이자카야·바</div>
+    <div id="modalJp" class="modal-jp"></div>
+    <div id="modalHira" class="modal-hira"></div>
+    <div id="modalKo" class="modal-ko"></div>
+    <div id="modalMeaning" class="modal-meaning"></div>
+    <div class="modal-btns">
+      <button id="modalSpeakBtn" class="modal-speak" type="button">🔊 발음 듣기</button>
+      <button id="modalCloseBtn" class="modal-close" type="button">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    const TALK_DATA = [
+      { id: "t1", cat: "izakaya", label: "🍶 이자카야·바", level: "safe", levelText: "1순위 첫 마디",
+        jp: "それ、おいしそうですね。何頼んだんですか？",
+        hira: "それ、おいしそうですね。なに おねがいしたんですか？",
+        pron: "소레, 오이시소-데스네. 나니 타논단데스카?",
+        meaning: "그거 맛있어 보이네요. 뭐 시키셨어요?",
+        tip: "속셈이 전혀 안 보이는 가장 안전한 첫 마디. 요리가 막 나왔을 때 자연스럽게 건네세요." },
+      { id: "t2", cat: "izakaya", label: "🍶 이자카야·바", level: "safe", levelText: "초보 여행자 톤",
+        jp: "初めてなんですけど、何がおいしいですか？",
+        hira: "はじめて なんですけど、なにが おいしいですか？",
+        pron: "하지메테 난데스케도, 나니가 오이시이데스카?",
+        meaning: "여기 처음인데, 뭐가 맛있어요?",
+        tip: "메뉴판을 보면서 옆자리나 카운터 손님에게 가볍게 추천을 물어볼 때 좋습니다." },
+      { id: "t3", cat: "izakaya", label: "🍶 이자카야·바", level: "safe", levelText: "혼자 왔을 때",
+        jp: "今日お一人ですか？私もなんですけど。",
+        hira: "きょう おひとりですか？わたしも なんですけど。",
+        pron: "쿄- 오히토리데스카? 와타시모 난데스케도.",
+        meaning: "오늘 혼자 오셨어요? 저도 혼자거든요.",
+        tip: "카운터석이나 서서 마시는 타치노미에서 혼자 온 손님끼리 공감대 잡기 좋습니다." },
+      { id: "t4", cat: "izakaya", label: "🍶 이자카야·바", level: "friendly", levelText: "건배 제안",
+        jp: "よかったら、一緒に一杯どうですか？",
+        hira: "よかったら、いっしょに いっぱい どうですか？",
+        pron: "요캇타라, 잇쇼니 입파이 도-데스카?",
+        meaning: "괜찮으시면 같이 한 잔 하실래요?",
+        tip: "'한 잔 사줄게요'보다 '같이 마셔요'가 부담이 적고 세련돼 보입니다." },
+      { id: "t5", cat: "izakaya", label: "🍶 이자카야·바", level: "warn", levelText: "3초 퇴장법",
+        jp: "失礼しました、ごゆっくり。",
+        hira: "しつれいしました、ごゆっくり。",
+        pron: "시츠레-시마시타, 고유쿠리.",
+        meaning: "실례했습니다, 편히 드세요.",
+        tip: "답이 짧거나 시선을 피하면 3초 안에 이 말과 함께 깔끔하게 물러나세요. 인상이 남습니다." },
+      { id: "t6", cat: "wait", label: "🚬 웨이팅·흡연실", level: "safe", levelText: "줄 서기",
+        jp: "何分くらい待ちました？すごい人ですね。",
+        hira: "なんぷんくらい まちました？すごい ひとですね。",
+        pron: "난푼쿠라이 마치마시타? 스고이 히토데스네.",
+        meaning: "몇 분 정도 기다리셨어요? 사람 엄청 많네요.",
+        tip: "줄 서 있는 사람은 시간에 여유가 있어 대화 성공률이 높습니다." },
+      { id: "t7", cat: "wait", label: "🚬 웨이팅·흡연실", level: "safe", levelText: "날씨 공감",
+        jp: "寒いですね。ここ、喫煙できますか？",
+        hira: "さむいですね。ここ、きつえん できますか？",
+        pron: "사무이데스네. 코코, 키츠엔 데키마스카?",
+        meaning: "춥네요. 여기 흡연 가능한가요?",
+        tip: "흡연 구역이나 가게 앞 대기 시 가장 자연스러운 아이스브레이킹입니다." },
+      { id: "t8", cat: "order", label: "🍺 주문·계산", level: "safe", levelText: "이자카야 국룰",
+        jp: "とりあえず生で。あと、同じものをお願いします。",
+        hira: "とりあえず なまで。あと、おなじ ものを おねがいします。",
+        pron: "토리아에즈 나마데. 아토, 오나지 모노오 오네가이시마스.",
+        meaning: "일단 생맥주로요. 그리고 저거랑 같은 걸로 주세요.",
+        tip: "점원에게도, 옆자리 음식 따라 시킬 때도 바로 쓸 수 있습니다." },
+      { id: "t9", cat: "order", label: "🍺 주문·계산", level: "friendly", levelText: "오토시 거절",
+        jp: "すみません、お通し大丈夫です。",
+        hira: "すみません、おとおし だいじょうぶです。",
+        pron: "스미마셍, 오토-시 다이죠-부데스.",
+        meaning: "죄송하지만 기본 안주(오토시)는 괜찮습니다.",
+        tip: "자리에 앉는 순간 바로 말해야 거절 가능한 가게가 많습니다." },
+      { id: "t10", cat: "order", label: "🍺 주문·계산", level: "safe", levelText: "계산 마무리",
+        jp: "お会計お願いします。ごちそうさまでした！",
+        hira: "おかいけい おねがいします。ごちそうさまでした！",
+        pron: "오카이케- 오네가이시마스. 고치소-사마데시타!",
+        meaning: "계산 부탁드립니다. 잘 먹었습니다!",
+        tip: "점원에게 예의 바르게 인사하는 모습은 옆자리 여성에게도 큰 호감 포인트입니다." },
+      { id: "t11", cat: "street", label: "📸 길·사진", level: "safe", levelText: "천천히 요청",
+        jp: "すみません、ゆっくりお願いします。",
+        hira: "すみません、ゆっくり おねがいします。",
+        pron: "스미마셍, 윳쿠리 오네가이시마스.",
+        meaning: "죄송해요, 조금만 천천히 말해 주세요.",
+        tip: "말이 빨라서 못 알아들었을 때 당황하지 말고 웃으며 쓰세요." },
+      { id: "t12", cat: "street", label: "📸 길·사진", level: "friendly", levelText: "사진 핑계",
+        jp: "写真、撮りましょうか？すごくきれいに撮れました！",
+        hira: "しゃしん、とりましょうか？すごく きれいに とれました！",
+        pron: "샤신, 토리마쇼-카? 스고쿠 키레-니 토레마시타!",
+        meaning: "사진 찍어드릴까요? 정말 예쁘게 잘 나왔어요!",
+        tip: "관광지에서 찍어주거나 부탁한 뒤 '어디서 오셨어요?'로 자연스럽게 이어집니다." },
+      { id: "t13", cat: "okinawa", label: "🌺 오키나와", level: "friendly", levelText: "현지인 치트키",
+        jp: "いっぺーまーさん！かりー！",
+        hira: "いっぺーまーさん！かりー！",
+        pron: "잇페- 마-상! 카리-!",
+        meaning: "진짜 맛있어요! 건배!",
+        tip: "오키나와 방언(우치나구치). 야타이무라나 로컬 술집에서 쓰면 현지인이 엄청 좋아합니다." },
+      { id: "t14", cat: "okinawa", label: "🌺 오키나와", level: "safe", levelText: "맛집 추천",
+        jp: "沖縄初めてなんですけど、おすすめどこですか？",
+        hira: "おきなわ はじめて なんですけど、おすすめ どこですか？",
+        pron: "오키나와 하지메테 난데스케도, 오스스메 도코데스카?",
+        meaning: "오키나와 처음인데, 추천하는 곳 어디예요?",
+        tip: "로컬 숨은 맛집이나 2차 갈 곳을 물어보며 자연스럽게 대화를 이어가세요." }
+    ];
+
+    const FLIRT_DATA = [
+      { id: "f1", cat: "compliment", label: "👏 구체적 칭찬", level: "safe", levelText: "Safe · 센스",
+        jp: "その服の色、いいですね。すごく好きです。",
+        hira: "その ふくの いろ、いいですね。すごく すきです。",
+        pron: "소노 후쿠노 이로, 이이데스네. 스고쿠 스키데스.",
+        meaning: "그 옷 색깔 좋네요. 제 취향이에요.",
+        tip: "'카와이' 연발보다 특정 포인트 하나를 콕 집어 '내 느낌(스키데스)'으로 말하면 방어심이 낮아집니다." },
+      { id: "f2", cat: "compliment", label: "👏 구체적 칭찬", level: "safe", levelText: "Safe · 행동 칭찬",
+        jp: "さっき、店員さんにありがとうって言ってるとこ、いいなって思いました。",
+        hira: "さっき、てんいんさんに ありがとうって いってるとこ、いいなって おもいました。",
+        pron: "삿키, 텐인산니 아리가토-테 잇테루토코, 이이나-테 오모이마시타.",
+        meaning: "아까 직원분께 고맙다고 하시는 모습, 되게 좋아 보였어요.",
+        tip: "외모가 아닌 태도를 칭찬하면 진정성이 확 올라갑니다." },
+      { id: "f3", cat: "compliment", label: "👏 구체적 칭찬", level: "friendly", levelText: "Friendly · 분위기",
+        jp: "笑顔が素敵ですね。話してて安心します。",
+        hira: "えがおが すてきですね。はなしてて あんしんします。",
+        pron: "에가오가 스테키데스네. 하나시테테 안신시마스.",
+        meaning: "웃는 얼굴이 참 좋으시네요. 얘기하니까 마음이 편해요.",
+        tip: "칭찬은 한 번만 말하고 멈춘 뒤 원래 화제로 돌아가는 것이 포인트입니다." },
+      { id: "f4", cat: "flirt", label: "💫 호감·플러팅", level: "friendly", levelText: "Friendly · 여운",
+        jp: "〇〇さんといると、なんか落ち着きます。",
+        hira: "〇〇さんと いると、なんか おちつきます。",
+        pron: "〇〇상토 이루토, 난카 오치츠키마스.",
+        meaning: "〇〇 씨랑 있으면 왠지 마음이 편해요.",
+        tip: "일본에서는 '당신(아나타)' 대신 반드시 상대 이름+상(さん)을 불러주는 게 호감 표현입니다." },
+      { id: "f5", cat: "flirt", label: "💫 호감·플러팅", level: "friendly", levelText: "Friendly · 다음 기약",
+        jp: "もっと話したいなって思いました。また会いたいです。",
+        hira: "もっと はなしたいなって おもいました。また あいたいです。",
+        pron: "못토 하나시타이나-테 오모이마시타. 마타 아이타이데스.",
+        meaning: "더 얘기하고 싶다고 생각했어요. 또 보고 싶네요.",
+        tip: "대화가 한창 즐거울 때나 헤어지기 직전에 가볍게 던지면 좋습니다." },
+      { id: "f6", cat: "flirt", label: "💫 호감·플러팅", level: "bold", levelText: "Bold · 분위기 좋을 때",
+        jp: "〇〇さんのこと、もっと知りたいです。めっちゃタイプです。",
+        hira: "〇〇さんのこと、もっと しりたいです。めっちゃ たいぷです。",
+        pron: "〇〇산노 코토, 못토 시리타이데스. 멧챠 타이푸데스.",
+        meaning: "〇〇 씨를 더 알고 싶어요. 완전 제 스타일이에요.",
+        tip: "처음부터 쓰면 가벼워 보입니다. 대화를 충분히 나눈 뒤 분위기 좋을 때만 쓰세요." },
+      { id: "f7", cat: "line", label: "💬 LINE·인스타", level: "safe", levelText: "사진 핑계",
+        jp: "あとで写真送りますね。LINE交換しませんか？",
+        hira: "あとで しゃしん おくりますね。ライン こうかん しませんか？",
+        pron: "아토데 샤신 오쿠리마스네. 라인 코-칸 시마센카?",
+        meaning: "나중에 사진 보내드릴게요. LINE 교환하실래요?",
+        tip: "보낼 이유를 만들어주면 거절 부담이 줄어 성사율이 가장 높습니다." },
+      { id: "f8", cat: "line", label: "💬 LINE·인스타", level: "safe", levelText: "여유 주는 정석",
+        jp: "よかったらLINE交換しませんか？無理だったら全然大丈夫です。",
+        hira: "よかったら ライン こうかん しませんか？むりだったら ぜんぜん だいじょうぶです。",
+        pron: "요캇타라 라인 코-칸 시마센카? 무리닷타라 젠젠 다이죠-부데스.",
+        meaning: "괜찮으시면 LINE 교환할까요? 부담되시면 정말 괜찮아요.",
+        tip: "거절할 선택지를 먼저 열어주면 오히려 상대가 안심하고 수락합니다." },
+      { id: "f9", cat: "line", label: "💬 LINE·인스타", level: "friendly", levelText: "더치페이 정답",
+        jp: "じゃあ、次はおごらせてください！",
+        hira: "じゃあ、つぎは おごらせてください！",
+        pron: "자아, 츠기와 오고라세테 쿠다사이!",
+        meaning: "그럼 다음번엔 제가 살 수 있게 해 주세요!",
+        tip: "상대가 반반 내겠다고 할 때 고집부리지 말고 다음 만남 약속으로 자연스럽게 연결하세요." },
+      { id: "f10", cat: "line", label: "💬 LINE·인스타", level: "safe", levelText: "읽씹 대응",
+        jp: "今日はありがとうございました！返事はいつでも大丈夫です。",
+        hira: "きょうは ありがとうございました！へんじは いつでも だいじょうぶです。",
+        pron: "쿄-와 아리가토-고자이마시타! 헨지와 이츠데모 다이죠-부데스.",
+        meaning: "오늘 정말 즐거웠어요! 답장은 편하실 때 천천히 주세요.",
+        tip: "일본은 답장이 느리거나 하루 1~2회가 흔합니다. 절대 연속 메시지 보내지 마세요." },
+      { id: "f11", cat: "korea", label: "🇰🇷 한국 화제", level: "safe", levelText: "가볍게 시작",
+        jp: "韓国行ったことあります？今度来たらおいしいお店案内しますよ。",
+        hira: "かんこく いったこと あります？こんど きたら おいしい おみせ あんない しますよ。",
+        pron: "칸코쿠 잇타코토 아리마스? 콘도 키타라 오이시이 오미세 안나이 시마스요.",
+        meaning: "한국 가보신 적 있어요? 다음에 오시면 맛집 안내해 드릴게요.",
+        tip: "K-POP·한국 드라마·삼겹살 등 가벼운 주제로 이어가고, 정치·역사 이야기는 피하세요." }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: "c1", title: "외출 전 청결감 체크 (향수 과하지 않게 · 구강청결 · 옷 정돈)" },
+      { id: "c2", title: "초면엔 무조건 정중체(〜です/〜ます)로 시작하기" },
+      { id: "c3", title: "외모 칭찬 대신 눈앞의 음식·분위기·태도로 말 걸기" },
+      { id: "c4", title: "듣기 7 : 말하기 3 유지 — 질문하고 공감하기" },
+      { id: "c5", title: "상대가 반응이 짧거나 피곤해 보이면 3초 안에 물러나기" },
+      { id: "c6", title: "LINE 교환 후 연속 메시지·답장 재촉 금지" }
+    ];
+
+    let activeTab = "talk";
+    let talkCat = "all";
+    let flirtCat = "all";
+    let onlyFav = false;
+    let searchQuery = "";
+    let currentModalItem = null;
+
+    function isFav(id) {
+      return localStorage.getItem("ytalk_fav_" + id) === "1";
+    }
+    function toggleFav(id) {
+      if (isFav(id)) {
+        localStorage.removeItem("ytalk_fav_" + id);
+      } else {
+        localStorage.setItem("ytalk_fav_" + id, "1");
+      }
+      updateFavCount();
+      renderAll();
+    }
+    function updateFavCount() {
+      const all = [...TALK_DATA, ...FLIRT_DATA];
+      const cnt = all.filter(x => isFav(x.id)).length;
+      document.getElementById("favCount").textContent = cnt;
+    }
+
+    let currentAudio = null;
+    function stopAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakJp(id, text) {
+      stopAudio();
+      const audio = new Audio("audio/" + id + ".mp3");
+      currentAudio = audio;
+      audio.play().catch(() => {
+        if ("speechSynthesis" in window) {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "ja-JP";
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        }
+      });
+    }
+
+    function openModal(item) {
+      currentModalItem = item;
+      document.getElementById("modalBadge").textContent = item.label + " · " + item.levelText;
+      document.getElementById("modalJp").textContent = item.jp;
+      document.getElementById("modalHira").textContent = item.hira;
+      document.getElementById("modalKo").textContent = item.pron;
+      document.getElementById("modalMeaning").textContent = item.meaning;
+      document.getElementById("yubisashiModal").classList.add("open");
+    }
+
+    function buildCard(item) {
+      const card = document.createElement("article");
+      card.className = "phrase-card";
+      const fav = isFav(item.id);
+      card.innerHTML = `
+        <div>
+          <div class="card-meta">
+            <span class="badge ${item.level}">${item.label} · ${item.levelText}</span>
+            <button class="star-btn ${fav ? "saved" : ""}" type="button" aria-label="저장">${fav ? "★" : "☆"}</button>
+          </div>
+          <div class="jp-text">${item.jp}</div>
+          <div class="hira-text">${item.hira}</div>
+          <div class="ko-pron">${item.pron}</div>
+          <div class="ko-meaning">${item.meaning}</div>
+        </div>
+        <div>
+          <div class="tip-box">💡 ${item.tip}</div>
+          <div class="card-actions" style="margin-top:10px;">
+            <button class="act-btn speak-btn" type="button">🔊 발음</button>
+            <button class="act-btn primary show-btn" type="button">📱 크게 보기</button>
+          </div>
+        </div>
+      `;
+      card.querySelector(".star-btn").addEventListener("click", () => toggleFav(item.id));
+      card.querySelector(".speak-btn").addEventListener("click", () => speakJp(item.id, item.jp));
+      card.querySelector(".show-btn").addEventListener("click", () => openModal(item));
+      return card;
+    }
+
+    function filterList(list, cat) {
+      return list.filter(item => {
+        if (cat !== "all" && item.cat !== cat) return false;
+        if (onlyFav && !isFav(item.id)) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const blob = (item.jp + " " + item.hira + " " + item.pron + " " + item.meaning + " " + item.tip + " " + item.label).toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderGrid(gridId, list, cat) {
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = "";
+      const filtered = filterList(list, cat);
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="info-card" style="grid-column:1/-1; text-align:center;"><p>조건에 맞는 카드가 없어요. 검색어나 필터를 풀어 보세요.</p></div>`;
+        return;
+      }
+      filtered.forEach(item => grid.appendChild(buildCard(item)));
+    }
+
+    function renderChecklist() {
+      const wrap = document.getElementById("checklistWrap");
+      wrap.innerHTML = "";
+      CHECKLIST_ITEMS.forEach(item => {
+        const done = localStorage.getItem("ytalk_chk_" + item.id) === "1";
+        const row = document.createElement("div");
+        row.className = "check-row" + (done ? " done" : "");
+        row.innerHTML = `
+          <div class="check-box">${done ? "✓" : ""}</div>
+          <div class="check-title" style="font-size:14px;">${item.title}</div>
+        `;
+        row.addEventListener("click", () => {
+          if (localStorage.getItem("ytalk_chk_" + item.id) === "1") {
+            localStorage.removeItem("ytalk_chk_" + item.id);
+          } else {
+            localStorage.setItem("ytalk_chk_" + item.id, "1");
+          }
+          renderChecklist();
+        });
+        wrap.appendChild(row);
+      });
+    }
+
+    function renderAll() {
+      renderGrid("talkGrid", TALK_DATA, talkCat);
+      renderGrid("flirtGrid", FLIRT_DATA, flirtCat);
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("#talkPills .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        talkCat = btn.dataset.cat;
+        document.querySelectorAll("#talkPills .pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("#flirtPills .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        flirtCat = btn.dataset.cat;
+        document.querySelectorAll("#flirtPills .pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderAll();
+      });
+    });
+
+    document.getElementById("favFilterBtn").addEventListener("click", function() {
+      onlyFav = !onlyFav;
+      this.classList.toggle("active", onlyFav);
+      if (activeTab !== "talk" && activeTab !== "flirt") {
+        switchTab("talk");
+      }
+      renderAll();
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value.trim();
+      searchClear.style.display = searchQuery ? "block" : "none";
+      if (activeTab !== "talk" && activeTab !== "flirt") {
+        switchTab("talk");
+      }
+      renderAll();
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      searchClear.style.display = "none";
+      renderAll();
+    });
+
+    document.getElementById("modalSpeakBtn").addEventListener("click", () => {
+      if (currentModalItem) speakJp(currentModalItem.id, currentModalItem.jp);
+    });
+    document.getElementById("modalCloseBtn").addEventListener("click", () => {
+      document.getElementById("yubisashiModal").classList.remove("open");
+      stopAudio();
+    });
+    document.getElementById("yubisashiModal").addEventListener("click", (e) => {
+      if (e.target.id === "yubisashiModal") {
+        document.getElementById("yubisashiModal").classList.remove("open");
+        stopAudio();
+      }
+    });
+
+    updateFavCount();
+    renderChecklist();
+    renderAll();
+  </script>
+</body>
+</html>
