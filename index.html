@@ -667,6 +667,122 @@
     .guide-link-card strong { display: block; color: var(--amber); font-size: 15px; margin-bottom: 4px; }
     .guide-link-card span { color: var(--text-sub); font-size: 13px; }
 
+    /* 🤝 동행 구하기 게시판 (Supabase 실시간) */
+    .board-intro-accent { color: var(--amber); font-weight: 700; }
+    .safety-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      border: 1px solid rgba(255, 94, 87, 0.38);
+      font-size: 13px;
+      color: #FFD9D6;
+      line-height: 1.6;
+    }
+    .safety-box strong { color: #FF8A84; }
+    .safety-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .safety-box li { margin-bottom: 4px; }
+    .safety-box li:last-child { margin-bottom: 0; }
+
+    .board-filter-label { font-size: 12px; color: var(--text-muted); margin: 10px 0 6px 2px; font-weight: 600; }
+    .board-status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .board-status-row h2 { margin: 0; }
+    .board-toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .board-refresh-btn {
+      min-height: 38px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--amber-soft);
+      color: var(--amber); font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer;
+      white-space: nowrap;
+    }
+    .board-status { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+
+    .board-label { display: block; margin: 12px 0 5px; font-size: 13px; font-weight: 600; color: var(--text); }
+    .board-input, .board-select, .board-textarea {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-elev);
+      color: var(--text); font-family: var(--font-sans); font-size: 15px; outline: none; min-height: 46px;
+    }
+    .board-select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%); background-position: calc(100% - 18px) 20px, calc(100% - 13px) 20px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+    .board-textarea { resize: vertical; min-height: 110px; line-height: 1.55; }
+    .board-input:focus, .board-select:focus, .board-textarea:focus { border-color: var(--amber); }
+    .board-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 430px) { .board-form-row { grid-template-columns: 1fr; gap: 0; } }
+    .board-counter { font-size: 12px; color: var(--text-muted); text-align: right; margin: 4px 2px 0; }
+    .board-check-row {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; padding: 11px 12px;
+      border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--border);
+      font-size: 13px; color: var(--text-sub); cursor: pointer; line-height: 1.5; min-height: 46px;
+    }
+    .board-check-row input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--amber); flex-shrink: 0; }
+    .board-submit-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .board-submit {
+      flex: 1 1 160px; min-height: 48px; border-radius: 12px; border: 1px solid var(--amber);
+      background: var(--amber); color: #111217; font-family: var(--font-sans); font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .board-submit:active { transform: scale(0.98); }
+    .board-submit:disabled { opacity: 0.6; cursor: default; }
+    .board-note { font-size: 12px; color: var(--text-muted); margin: 8px 0 0; line-height: 1.55; }
+
+    .post-list { display: flex; flex-direction: column; gap: 10px; }
+    .post-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .post-card.reported { opacity: 0.68; }
+    .post-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .post-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .post-badge.region { background: var(--amber-soft); color: var(--amber); }
+    .post-badge.cat-club { background: var(--coral-soft); color: #FF9BAA; }
+    .post-badge.cat-izakaya { background: var(--mint-soft); color: var(--mint); }
+    .post-badge.cat-info { background: rgba(125, 166, 255, 0.14); color: #9DBBFF; }
+    .post-date { font-size: 12px; color: var(--text-muted); margin-left: auto; }
+    .post-title { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.4; word-break: keep-all; }
+    .post-body { margin: 0 0 10px; font-size: 14px; color: var(--text-sub); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .post-contact {
+      display: inline-block; max-width: 100%; padding: 7px 10px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      font-size: 13px; color: #FFE2C2; word-break: break-all; margin-bottom: 10px;
+    }
+    .post-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .post-author { font-size: 13px; color: var(--text-muted); }
+    .post-report-btn {
+      min-height: 38px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: transparent; color: var(--text-sub); font-family: var(--font-sans); font-size: 13px; cursor: pointer;
+      white-space: nowrap;
+    }
+    .post-report-btn:disabled { opacity: 0.55; cursor: default; }
+    .board-empty { text-align: center; padding: 22px 14px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-sub); font-size: 14px; line-height: 1.6; }
+    .board-empty .board-refresh-btn { margin-top: 10px; }
+    .board-empty a { color: var(--amber); }
+    .board-error { color: #FFB4AF; }
+
+    /* 🔞 만 19세 이상 성인 확인 게이트 (본문 DOM은 항상 렌더링된 상태로 두고 오버레이만 표시) */
+    .age-gate {
+      position: fixed; inset: 0; z-index: 2000;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      background: rgba(8, 9, 13, 0.92);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .age-gate.show { display: flex; }
+    .age-gate-card {
+      width: 100%; max-width: 420px; background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: 20px;
+      padding: 26px 22px 22px; text-align: center;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      background-image: radial-gradient(120% 90% at 50% 0%, rgba(255, 159, 67, 0.16) 0%, rgba(31, 34, 44, 0) 60%);
+    }
+    .age-gate-icon { font-size: 40px; line-height: 1; margin-bottom: 10px; }
+    .age-gate-card h2 { margin: 0 0 10px; font-family: var(--font-display); font-size: 22px; color: var(--amber); letter-spacing: -0.01em; }
+    .age-gate-card p { margin: 0 0 10px; font-size: 15px; color: var(--text); line-height: 1.6; word-break: keep-all; }
+    .age-gate-card p.age-gate-note { font-size: 12px; color: var(--text-muted); margin-bottom: 18px; }
+    .age-gate-btns { display: flex; flex-direction: column; gap: 8px; }
+    .age-gate-enter {
+      min-height: 50px; border-radius: 14px; border: 1px solid var(--amber);
+      background: var(--amber); color: #111217; font-family: var(--font-sans); font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .age-gate-leave {
+      min-height: 46px; border-radius: 14px; border: 1px solid var(--border);
+      background: transparent; color: var(--text-muted); font-family: var(--font-sans); font-size: 14px; cursor: pointer;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -723,6 +839,7 @@
       <button class="tab-btn" data-tab="flirt" type="button">✨ 호감·LINE 교환</button>
       <button class="tab-btn" data-tab="manners" type="button">🚫 비호감·문화 매너</button>
       <button class="tab-btn" data-tab="guide" type="button">📖 이자카야·FAQ</button>
+      <button class="tab-btn" data-tab="companion" type="button">🤝 동행 구하기</button>
       <button class="tab-btn" data-tab="request" type="button">💬 요청·건의</button>
       <button class="tab-btn" data-tab="policy" type="button">ℹ️ 안내·정책</button>
     </nav>
@@ -834,6 +951,116 @@
       </div>
     </section>
 
+    <!-- TAB: 🤝 동행 구하기 (혼자 온 한국인 남자들 클럽·술집 동행 · 실시간 게시판 / Supabase) -->
+    <section id="tab-companion" class="tab-panel hidden">
+      <div class="section-stack">
+        <div class="info-card">
+          <h2>🤝 혼자 온 한국인 남자들 동행 구하기</h2>
+          <p><strong>한국인 남자 여행자끼리 클럽·술집 동행을 구하거나 현지 정보를 나누는 실시간 게시판</strong>입니다. 혼자 와서 아쉬웠던 밤, 같이 한 잔할 동행을 찾아보세요.</p>
+          <p>게시글은 <span class="board-intro-accent">30초마다 자동 새로고침</span>되며, 등록 즉시 모든 방문자에게 보입니다.</p>
+          <div class="safety-box" role="note" aria-label="안전 수칙">
+            <strong>⚠️ 만남 시 안전·개인정보 주의</strong>
+            <ul>
+              <li>연락은 <strong>카카오톡 ID·인스타그램 @아이디</strong>처럼 텍스트로만 남겨 주세요. 외부 링크(URL)는 차단됩니다.</li>
+              <li>계좌번호·비밀번호·여권번호·숙소 주소 등 개인정보를 요구하거나 알려주지 마세요.</li>
+              <li>돈을 먼저 요구하거나 선결제·환전·티켓 구매를 권유하는 글은 사기일 수 있으니 신고 버튼을 눌러 주세요.</li>
+              <li>술자리에서는 잔을 비우지 말고, 귀가 경로(지하철 막차·택시)를 미리 확인하세요.</li>
+              <li>신고가 5회 누적된 글은 자동으로 숨겨집니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="board-status-row">
+            <h2>📋 동행 모집 글 <span id="companionCount" style="font-size:13px;color:var(--text-muted);font-weight:400;"></span></h2>
+            <div class="board-toolbar">
+              <button id="companionWriteBtn" class="board-refresh-btn" type="button">✍️ 글쓰기</button>
+              <button id="companionRefreshBtn" class="board-refresh-btn" type="button">🔄 새로고침</button>
+            </div>
+          </div>
+          <div class="board-filter-label">지역</div>
+          <div id="companionRegionPills" class="sub-pills" style="margin-bottom:4px;">
+            <button class="pill-btn active" data-region="전체" type="button">전체</button>
+            <button class="pill-btn" data-region="도쿄" type="button">도쿄</button>
+            <button class="pill-btn" data-region="오사카" type="button">오사카</button>
+            <button class="pill-btn" data-region="후쿠오카" type="button">후쿠오카</button>
+            <button class="pill-btn" data-region="오키나와" type="button">오키나와</button>
+            <button class="pill-btn" data-region="기타" type="button">기타</button>
+          </div>
+          <div class="board-filter-label">카테고리</div>
+          <div id="companionCategoryPills" class="sub-pills" style="margin-bottom:6px;">
+            <button class="pill-btn active" data-category="전체" type="button">전체</button>
+            <button class="pill-btn" data-category="클럽 동행" type="button">🎶 클럽 동행</button>
+            <button class="pill-btn" data-category="이자카야·술집" type="button">🍶 이자카야·술집</button>
+            <button class="pill-btn" data-category="정보 공유" type="button">💡 정보 공유</button>
+          </div>
+          <div id="companionStatus" class="board-status">탭을 열면 게시글을 불러옵니다…</div>
+          <div id="companionList" class="post-list"></div>
+        </div>
+
+        <div class="info-card" id="companionFormCard">
+          <h2>✍️ 동행 글 등록</h2>
+          <form id="companionForm" novalidate>
+            <div class="board-form-row">
+              <div>
+                <label class="board-label" for="cpNick">닉네임 (필수)</label>
+                <input id="cpNick" class="board-input" type="text" maxlength="20" placeholder="예: 도쿄 첫날 혼자" autocomplete="off" required />
+              </div>
+              <div>
+                <label class="board-label" for="cpRegion">지역 (필수)</label>
+                <select id="cpRegion" class="board-select" required>
+                  <option value="도쿄">도쿄</option>
+                  <option value="오사카">오사카</option>
+                  <option value="후쿠오카">후쿠오카</option>
+                  <option value="오키나와">오키나와</option>
+                  <option value="기타">기타</option>
+                </select>
+              </div>
+            </div>
+            <div class="board-form-row">
+              <div>
+                <label class="board-label" for="cpCategory">카테고리 (필수)</label>
+                <select id="cpCategory" class="board-select" required>
+                  <option value="클럽 동행">🎶 클럽 동행</option>
+                  <option value="이자카야·술집">🍶 이자카야·술집</option>
+                  <option value="정보 공유">💡 정보 공유</option>
+                </select>
+              </div>
+              <div>
+                <label class="board-label" for="cpDate">날짜 (선택)</label>
+                <input id="cpDate" class="board-input" type="date" min="2025-01-01" max="2030-12-31" />
+              </div>
+            </div>
+            <label class="board-label" for="cpTime">시간대 (선택)</label>
+            <select id="cpTime" class="board-select">
+              <option value="">선택 안 함</option>
+              <option value="오전">오전</option>
+              <option value="낮">낮</option>
+              <option value="저녁">저녁</option>
+              <option value="밤(20시 이후)">밤(20시 이후)</option>
+              <option value="시간 미정">시간 미정</option>
+            </select>
+            <label class="board-label" for="cpTitle">제목 (필수)</label>
+            <input id="cpTitle" class="board-input" type="text" maxlength="60" placeholder="예: 12/24 밤 시부야 클럽 같이 가실 분" autocomplete="off" required />
+            <label class="board-label" for="cpBody">본문 (필수)</label>
+            <textarea id="cpBody" class="board-textarea" maxlength="500" placeholder="동행 목적·시간·모이는 장소·인원·분위기 등을 적어 주세요. (외부 링크 금지)" required></textarea>
+            <div id="cpBodyCount" class="board-counter">0 / 500</div>
+            <label class="board-label" for="cpContact">연락 방법 (선택)</label>
+            <input id="cpContact" class="board-input" type="text" maxlength="100" placeholder="예: 카톡 ao_lee_tokyo · 인스타 @ao_tokyo (링크·URL 불가)" autocomplete="off" />
+            <p class="board-note">※ 카카오톡 ID·인스타그램 @아이디처럼 텍스트로만 적어 주세요. http/https 주소나 .com 같은 외부 링크는 차단됩니다. 연락처는 누구나 볼 수 있으니 공개돼도 괜찮은 부계정을 권장합니다.</p>
+            <label class="board-check-row" for="cpAdult">
+              <input id="cpAdult" type="checkbox" required />
+              <span>만 19세 이상 성인이며 건전한 여행 동행 목적의 글입니다. (필수)</span>
+            </label>
+            <div class="board-submit-row">
+              <button id="companionSubmit" class="board-submit" type="submit">등록하기</button>
+            </div>
+            <p class="board-note">※ 금칙어·외부 링크·같은 내용 연속 등록(20초)은 자동 차단됩니다. 운영자는 신고 누적(5회) 글을 숨김 처리하며, 삭제를 원하시면 happy.ao.lee@gmail.com으로 요청해 주세요.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB: 요청·건의 & 요청 답변함 (Q&A) -->
     <section id="tab-request" class="tab-panel hidden">
       <div class="section-stack">
@@ -888,7 +1115,8 @@
         </div>
         <div class="info-card">
           <h2>🔒 개인정보처리방침</h2>
-          <p>본 사이트는 별도의 회원가입이나 서버 저장 없이 브라우저 내부 저장소(localStorage)만을 사용하여 사용자가 직접 표시한 즐겨찾기 및 체크리스트 상태를 기기에 보관합니다.</p>
+          <p>본 사이트는 만 19세 이상 성인을 대상으로 한 건전한 여행 회화·동행 정보 안내 서비스입니다.</p>
+          <p>본 사이트는 회원가입 없이 이용할 수 있습니다. 즐겨찾기·체크리스트 상태, 만 19세 이상 성인 확인 기록, 신고한 글 목록과 무작위 기기 토큰은 브라우저 내부 저장소(localStorage)에만 보관합니다. 다만 <strong>🤝 동행 구하기 게시판</strong>에 직접 등록한 닉네임·지역·카테고리·날짜·시간대·제목·본문·연락 방법(선택)은 모든 방문자에게 공개되어 Supabase(서울 리전) 서버에 저장됩니다.</p>
           <p>웹사이트 운영 및 서비스 개선을 위해 향후 Google AdSense 등 제3자 광고 서비스가 쿠키를 사용하여 사용자 관심사 기반 광고를 제공할 수 있으며, 사용자는 브라우저 설정 또는 Google 광고 설정을 통해 언제든 맞춤 광고를 거부할 수 있습니다.</p>
           <p><strong>요청·건의</strong> 양식을 통해 보내신 내용과 (선택) 이메일은 답변·멘트 추가 안내 목적으로만 사용되며, 접수는 Google Forms를 통해 처리됩니다.</p>
           <p>광고·제휴 문의: <a class="mail-link" href="mailto:happy.ao.lee@gmail.com">happy.ao.lee@gmail.com</a></p>
@@ -910,11 +1138,27 @@
         <a class="link-btn" href="https://psjangdg.github.io/ssum-japanese/guide-regions.html" style="color:var(--text-sub);text-decoration:none;">지역별 가이드</a> ·
         <a class="link-btn" href="https://psjangdg.github.io/ssum-japanese/faq.html" style="color:var(--text-sub);text-decoration:none;">FAQ</a>
       </span>
+      <span style="flex-basis:100%;"><button class="link-btn" type="button" onclick="switchTab('companion')">🤝 동행 구하기</button></span>
+      <span style="flex-basis:100%;">본 사이트는 만 19세 이상 성인을 대상으로 한 건전한 여행 회화·동행 정보 안내 서비스입니다.</span>
       <span style="flex-basis:100%;"><a class="footer-contact" href="mailto:happy.ao.lee@gmail.com">광고·제휴 문의: happy.ao.lee@gmail.com</a></span>
     </footer>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 🔞 만 19세 이상 성인 확인 모달: 본문 DOM은 항상 렌더링된 상태로 두고 오버레이로만 표시 (검색·광고 크롤러는 JS에서 미표시) -->
+  <div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle" aria-describedby="ageGateDesc">
+    <div class="age-gate-card">
+      <div class="age-gate-icon" aria-hidden="true">🔞</div>
+      <h2 id="ageGateTitle">만 19세 이상 성인 확인</h2>
+      <p id="ageGateDesc">만 19세 이상 성인만 이용할 수 있는 일본 여행 주점·클럽 회화 및 동행 정보 사이트입니다.</p>
+      <p class="age-gate-note">본 사이트는 건전한 여행 회화·동행 정보 안내 서비스이며, 음주·클럽 정보는 만 19세 이상 성인을 기준으로 안내합니다.</p>
+      <div class="age-gate-btns">
+        <button id="ageGateEnter" class="age-gate-enter" type="button">만 19세 이상입니다 · 입장하기</button>
+        <button id="ageGateLeave" class="age-gate-leave" type="button">19세 미만 나가기</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Fullscreen Yubisashi Modal -->
   <div id="yubisashiModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalJp">
@@ -1746,6 +1990,7 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
       document.getElementById("tab-" + tabName).classList.remove("hidden");
+      if (tabName === "companion") ensureCompanionLive();
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1814,6 +2059,324 @@
       }
     });
 
+    /* ───────────── 🤝 동행 구하기 게시판 (Supabase REST · 프로젝트 vpgtraznyfkyysbweuqd) ───────────── */
+    const SB_URL = "https://vpgtraznyfkyysbweuqd.supabase.co";
+    const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwZ3RyYXpueWZreXlzYndldXFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MzgzNzEsImV4cCI6MjExMzQxNDM3MX0.Lb0K8b8821z5RAyYWOFqTj2Y829mBmA5DlVfbV1oDrU";
+    const COMPANION_REGIONS = ["도쿄", "오사카", "후쿠오카", "오키나와", "기타"];
+    const COMPANION_CATS = ["클럽 동행", "이자카야·술집", "정보 공유"];
+    const COMPANION_CAT_LABEL = { "클럽 동행": "🎶 클럽 동행", "이자카야·술집": "🍶 이자카야·술집", "정보 공유": "💡 정보 공유" };
+    const COMPANION_CAT_CLASS = { "클럽 동행": "cat-club", "이자카야·술집": "cat-izakaya", "정보 공유": "cat-info" };
+    const COMPANION_BANNED = ["시발", "씨발", "ㅅㅂ", "병신", "애미", "개새끼", "좆", "창녀", "닥쳐", "조건만남", "성매매", "출장안마", "死ね", "クソ", "エロ", "fuck", "shit", "bitch", "asshole", "porn"];
+    const COMPANION_URL_RX = /(https?:\/\/|www\.)|[a-z0-9-]+\.(com|net|org|kr|jp|ly|me|io|xyz|top|link|shop|site|club)\b/i;
+    let companionPosts = [];
+    let companionRegion = "전체";
+    let companionCategory = "전체";
+    let companionLoading = false;
+    let companionLoadError = false;
+    let companionInitialized = false;
+
+    function sbHeaders() {
+      return { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" };
+    }
+    function companionReportToken() {
+      let t = "";
+      try { t = localStorage.getItem("ytalk_report_token") || ""; } catch (e) {}
+      if (!t || t.length < 8) {
+        t = "tk_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 12);
+        try { localStorage.setItem("ytalk_report_token", t); } catch (e) {}
+      }
+      return t.slice(0, 64);
+    }
+    function companionReported() {
+      try { return JSON.parse(localStorage.getItem("ytalk_reported_posts") || "[]"); } catch (e) { return []; }
+    }
+    function companionSetReported(arr) {
+      try { localStorage.setItem("ytalk_reported_posts", JSON.stringify(arr)); } catch (e) {}
+    }
+    function timeAgoKo(iso) {
+      const t = new Date(iso).getTime();
+      if (!t) return "";
+      const sec = Math.max(0, Math.floor((Date.now() - t) / 1000));
+      if (sec < 60) return "방금 전";
+      if (sec < 3600) return Math.floor(sec / 60) + "분 전";
+      if (sec < 86400) return Math.floor(sec / 3600) + "시간 전";
+      if (sec < 86400 * 7) return Math.floor(sec / 86400) + "일 전";
+      const d = new Date(t);
+      return (d.getMonth() + 1) + "/" + d.getDate();
+    }
+
+    async function loadCompanionPosts(manual) {
+      if (companionLoading) return;
+      companionLoading = true;
+      const status = document.getElementById("companionStatus");
+      if (status && manual) status.textContent = "불러오는 중…";
+      try {
+        const q = "/rest/v1/ssum_companion_posts?select=id,nickname,region,category,meet_date,time_slot,title,body,contact,report_count,created_at&order=created_at.desc&limit=100";
+        const res = await fetch(SB_URL + q, { headers: sbHeaders(), cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        companionPosts = Array.isArray(data) ? data : [];
+        companionLoadError = false;
+        if (status) status.textContent = "🕒 최근 업데이트: " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) + " · 30초마다 자동 새로고침";
+        renderCompanionPosts();
+      } catch (e) {
+        companionLoadError = true;
+        if (status) status.textContent = "";
+        renderCompanionPosts();
+      } finally {
+        companionLoading = false;
+      }
+    }
+
+    function renderCompanionPosts() {
+      const list = document.getElementById("companionList");
+      const countEl = document.getElementById("companionCount");
+      if (!list) return;
+      const filtered = companionPosts.filter(p =>
+        (companionRegion === "전체" || p.region === companionRegion) &&
+        (companionCategory === "전체" || p.category === companionCategory)
+      );
+      if (countEl) countEl.textContent = "총 " + filtered.length + "건";
+      list.innerHTML = "";
+      if (companionLoadError && !companionPosts.length) {
+        list.innerHTML = '<div class="board-empty board-error">게시판을 불러오지 못했어요. 통신 환경을 확인하고 <b>🔄 새로고침</b>을 눌러 주세요.<br><span style="font-size:12px;">앱(미니앱)처럼 외부 접속이 막힌 화면에서는 <a href="https://psjangdg.github.io/ssum-japanese/" target="_blank" rel="noopener">웹 버전</a>에서 이용해 주세요.</span><br><button type="button" class="board-refresh-btn" id="companionRetryBtn">다시 불러오기</button></div>';
+        const rb = document.getElementById("companionRetryBtn");
+        if (rb) rb.addEventListener("click", () => loadCompanionPosts(true));
+        return;
+      }
+      if (!filtered.length) {
+        list.innerHTML = '<div class="board-empty">' + (companionPosts.length ? '선택한 지역·카테고리에 맞는 글이 없어요.<br>다른 필터를 골라 보거나 첫 글을 남겨 보세요!' : '아직 등록된 글이 없어요. 첫 동행 글을 남겨 보세요!') + '</div>';
+        return;
+      }
+      const reportedIds = companionReported();
+      filtered.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "post-card";
+        card.setAttribute("data-post-id", p.id);
+        const top = document.createElement("div");
+        top.className = "post-top";
+        const rb = document.createElement("span");
+        rb.className = "post-badge region";
+        rb.textContent = "📍 " + p.region;
+        top.appendChild(rb);
+        const cb = document.createElement("span");
+        cb.className = "post-badge " + (COMPANION_CAT_CLASS[p.category] || "cat-info");
+        cb.textContent = COMPANION_CAT_LABEL[p.category] || p.category;
+        top.appendChild(cb);
+        const dt = document.createElement("span");
+        dt.className = "post-date";
+        const when = [];
+        if (p.meet_date) when.push("🗓 " + p.meet_date.replace(/-/g, "/"));
+        if (p.time_slot) when.push("🕐 " + p.time_slot);
+        dt.textContent = (when.length ? when.join(" · ") + " · " : "") + timeAgoKo(p.created_at);
+        top.appendChild(dt);
+        card.appendChild(top);
+
+        const title = document.createElement("h3");
+        title.className = "post-title";
+        title.textContent = p.title;
+        card.appendChild(title);
+        const body = document.createElement("p");
+        body.className = "post-body";
+        body.textContent = p.body;
+        card.appendChild(body);
+        if (p.contact) {
+          const ct = document.createElement("div");
+          ct.className = "post-contact";
+          ct.textContent = "📞 연락: " + p.contact;
+          card.appendChild(ct);
+        }
+        const foot = document.createElement("div");
+        foot.className = "post-foot";
+        const author = document.createElement("span");
+        author.className = "post-author";
+        author.textContent = "작성자: " + p.nickname;
+        foot.appendChild(author);
+        const rep = document.createElement("button");
+        rep.type = "button";
+        rep.className = "post-report-btn";
+        const already = reportedIds.indexOf(p.id) >= 0;
+        rep.textContent = already ? "신고 완료" : "⚠️ 신고" + (p.report_count ? " (" + p.report_count + ")" : "");
+        rep.disabled = already;
+        if (already) card.classList.add("reported");
+        rep.addEventListener("click", () => reportCompanionPost(p.id));
+        foot.appendChild(rep);
+        card.appendChild(foot);
+        list.appendChild(card);
+      });
+    }
+
+    async function reportCompanionPost(id) {
+      if (!window.confirm("이 글을 스팸·사기·불쾌한 내용으로 신고할까요?\n신고가 5회 누적되면 자동으로 숨겨집니다.")) return;
+      const btn = document.querySelector('.post-card[data-post-id="' + id + '"] .post-report-btn');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(SB_URL + "/rest/v1/rpc/report_ssum_post", {
+          method: "POST",
+          headers: sbHeaders(),
+          body: JSON.stringify({ p_id: id, p_token: companionReportToken() })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const reported = companionReported();
+        if (reported.indexOf(id) < 0) reported.push(id);
+        companionSetReported(reported);
+        showToast("신고가 접수되었습니다. 감사합니다.");
+        await loadCompanionPosts(true);
+      } catch (e) {
+        if (btn) btn.disabled = false;
+        showToast("신고 처리에 실패했어요. 잠시 후 다시 시도해 주세요.");
+      }
+    }
+
+    function validateCompanionPayload(p) {
+      if (!p.nickname) return "닉네임을 입력해 주세요.";
+      if (p.nickname.length > 20) return "닉네임은 20자 이내로 입력해 주세요.";
+      if (COMPANION_REGIONS.indexOf(p.region) < 0) return "지역을 선택해 주세요.";
+      if (COMPANION_CATS.indexOf(p.category) < 0) return "카테고리를 선택해 주세요.";
+      if (!p.title) return "제목을 입력해 주세요.";
+      if (p.title.length > 60) return "제목은 60자 이내로 입력해 주세요.";
+      if (!p.body) return "본문을 입력해 주세요.";
+      if (p.body.length > 500) return "본문은 500자 이내로 입력해 주세요.";
+      if (p.contact && p.contact.length > 100) return "연락 방법은 100자 이내로 입력해 주세요.";
+      const s = (p.nickname + " " + p.title + " " + p.body + " " + (p.contact || "")).toLowerCase();
+      if (COMPANION_URL_RX.test(s)) return "외부 링크(URL·http/https·.com 등)는 남길 수 없어요. 카톡 ID·인스타 @아이디처럼 텍스트로만 적어 주세요.";
+      for (let i = 0; i < COMPANION_BANNED.length; i++) {
+        if (s.indexOf(COMPANION_BANNED[i].toLowerCase()) >= 0) return "금칙어가 포함되어 있어요. 내용을 정리해 주세요.";
+      }
+      if (/(.)\1{11,}/.test(s)) return "같은 문자를 너무 반복했어요.";
+      return null;
+    }
+
+    function updateCompanionCounter() {
+      const b = document.getElementById("cpBody");
+      const c = document.getElementById("cpBodyCount");
+      if (b && c) c.textContent = b.value.length + " / 500";
+    }
+
+    async function submitCompanionPost(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById("companionSubmit");
+      const adultEl = document.getElementById("cpAdult");
+      if (adultEl && !adultEl.checked) {
+        showToast("만 19세 이상 성인이며 건전한 동행 목적이라는 확인에 체크해 주세요.");
+        return;
+      }
+      const nickname = document.getElementById("cpNick").value.trim();
+      const region = document.getElementById("cpRegion").value;
+      const category = document.getElementById("cpCategory").value;
+      const meet_date = document.getElementById("cpDate").value || null;
+      const time_slot = document.getElementById("cpTime").value || null;
+      const title = document.getElementById("cpTitle").value.trim();
+      const body = document.getElementById("cpBody").value.trim();
+      const contact = document.getElementById("cpContact").value.trim() || null;
+      const payload = { nickname, region, category, meet_date, time_slot, title, body, contact };
+      const err = validateCompanionPayload(payload);
+      if (err) { showToast(err); return; }
+      if (btn) { btn.disabled = true; btn.textContent = "등록 중…"; }
+      try {
+        const res = await fetch(SB_URL + "/rest/v1/ssum_companion_posts", {
+          method: "POST",
+          headers: Object.assign({}, sbHeaders(), { Prefer: "return=representation" }),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          let msg = "";
+          try { const j = await res.json(); msg = j.message || j.hint || ""; } catch (e) {}
+          throw new Error(msg || ("HTTP " + res.status));
+        }
+        try { localStorage.setItem("ytalk_nick", nickname); } catch (e) {}
+        document.getElementById("cpTitle").value = "";
+        document.getElementById("cpBody").value = "";
+        document.getElementById("cpContact").value = "";
+        if (adultEl) adultEl.checked = false;
+        updateCompanionCounter();
+        companionRegion = "전체";
+        companionCategory = "전체";
+        document.querySelectorAll("#companionRegionPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.region === "전체"));
+        document.querySelectorAll("#companionCategoryPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.category === "전체"));
+        showToast("등록 완료! 동행 글이 게시판에 올라갔어요.");
+        await loadCompanionPosts(true);
+      } catch (e) {
+        const m = String(e && e.message ? e.message : "");
+        let userMsg = m;
+        if (/Failed to fetch|NetworkError|Load failed/i.test(m)) userMsg = "통신 오류로 등록하지 못했어요. 잠시 후 다시 시도해 주세요.";
+        else if (!m || /HTTP 5/.test(m)) userMsg = "등록에 실패했어요. 잠시 후 다시 시도해 주세요.";
+        showToast(userMsg);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "등록하기"; }
+      }
+    }
+
+    function ensureCompanionLive() {
+      if (!companionInitialized) {
+        companionInitialized = true;
+        loadCompanionPosts(true);
+        setInterval(() => {
+          if (activeTab === "companion" && !document.hidden) loadCompanionPosts(false);
+        }, 30000);
+      } else if (companionLoadError && !companionLoading) {
+        loadCompanionPosts(true);
+      }
+    }
+
+    function initCompanionBoard() {
+      const form = document.getElementById("companionForm");
+      if (!form) return;
+      form.addEventListener("submit", submitCompanionPost);
+      const bodyEl = document.getElementById("cpBody");
+      if (bodyEl) bodyEl.addEventListener("input", updateCompanionCounter);
+      updateCompanionCounter();
+      try { const n = localStorage.getItem("ytalk_nick"); if (n) document.getElementById("cpNick").value = n; } catch (e) {}
+      document.querySelectorAll("#companionRegionPills .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          companionRegion = btn.dataset.region;
+          document.querySelectorAll("#companionRegionPills .pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+          renderCompanionPosts();
+        });
+      });
+      document.querySelectorAll("#companionCategoryPills .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          companionCategory = btn.dataset.category;
+          document.querySelectorAll("#companionCategoryPills .pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+          renderCompanionPosts();
+        });
+      });
+      const refreshBtn = document.getElementById("companionRefreshBtn");
+      if (refreshBtn) refreshBtn.addEventListener("click", () => loadCompanionPosts(true));
+      const writeBtn = document.getElementById("companionWriteBtn");
+      if (writeBtn) writeBtn.addEventListener("click", () => {
+        const card = document.getElementById("companionFormCard");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => { const el = document.getElementById("cpNick"); if (el) el.focus({ preventScroll: true }); }, 300);
+      });
+    }
+
+    /* ───────────── 🔞 만 19세 이상 성인 확인 (첫 방문 1회 · 검색·광고 크롤러는 모달 미표시) ───────────── */
+    function initAgeGate() {
+      const gate = document.getElementById("ageGate");
+      if (!gate) return;
+      const UA = navigator.userAgent || "";
+      const isCrawler = /Googlebot|Mediapartners-Google|AdsBot-Google|Storebot-Google|Google-InspectionTool|bingbot|Yeti|Daumoa|Slurp|DuckDuckBot|Baiduspider|YandexBot|Applebot|Twitterbot|facebookexternalhit|kakaotalk-scrap|Slackbot|Discordbot|LinkedInBot/i.test(UA);
+      if (isCrawler) return;
+      let agreed = false;
+      try { agreed = localStorage.getItem("ytalk_adult_ok_v1") === "1"; } catch (e) {}
+      if (agreed) return;
+      gate.classList.add("show");
+      document.body.style.overflow = "hidden";
+      const enterBtn = document.getElementById("ageGateEnter");
+      const leaveBtn = document.getElementById("ageGateLeave");
+      if (enterBtn) enterBtn.addEventListener("click", () => {
+        try { localStorage.setItem("ytalk_adult_ok_v1", "1"); } catch (e) {}
+        gate.classList.remove("show");
+        document.body.style.overflow = "";
+      });
+      if (leaveBtn) leaveBtn.addEventListener("click", () => {
+        if (history.length > 1) history.back(); else location.replace("https://www.google.com");
+      });
+    }
+
+    initCompanionBoard();
+    initAgeGate();
     updateFavCount();
     renderChecklist();
     renderAll();
